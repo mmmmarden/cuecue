@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090909" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Cue Cue Cenaduría — El antojo empieza aquí</title>
 
   <!-- Tailwind CSS Play CDN -->
@@ -258,6 +262,92 @@
       border-color: rgba(232,25,44,0.25);
       box-shadow: 0 4px 16px rgba(232,25,44,0.06);
     }
+
+    /* ═══════════════════════════════════════════════
+       MOBILE / TOUCH OPTIMIZATIONS
+       iOS Safari · Android Chrome
+    ═══════════════════════════════════════════════ */
+
+    /* Remove blue tap flash on iOS & Android */
+    * { -webkit-tap-highlight-color: transparent; }
+
+    /* Momentum scrolling on iOS */
+    html { -webkit-overflow-scrolling: touch; }
+
+    /* Safari needs the -webkit- prefix for backdrop-filter */
+    #navbar.scrolled {
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* ── Safe area insets (iPhone notch + home bar) ── */
+    #navbar {
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+      padding-top: max(20px, env(safe-area-inset-top));
+    }
+    .wa-float {
+      bottom: max(24px, calc(12px + env(safe-area-inset-bottom)));
+      right:  max(24px, calc(12px + env(safe-area-inset-right)));
+    }
+
+    /* ── Minimum 44×44 touch targets (Apple HIG) ── */
+    .btn-red, .btn-ghost { min-height: 44px; }
+    .wa-float { width: 60px; height: 60px; }
+    #ham { min-width: 44px; min-height: 44px; }
+    #close-mob { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+    a[data-wa-msg] { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* ── Disable hover transforms on touch — prevents stuck states ── */
+    @media (hover: none) {
+      .menu-card:hover          { transform: none; box-shadow: none; }
+      .menu-card:hover .card-img-overlay { opacity: 0; }
+      .promo-card:hover         { transform: none; }
+      .btn-red:hover            { transform: none; background: #E8192C; box-shadow: none; }
+      .btn-ghost:hover          { transform: none; color: #fff; border-color: rgba(255,255,255,0.5); }
+      .chip:hover               { border-color: rgba(255,255,255,0.06); box-shadow: none; }
+      .gallery-item:hover .g-overlay { opacity: 0; }
+      .nav-link:hover::after    { width: 0; }
+      .nav-link:hover           { color: #6B7280; }
+      .wa-float:hover           { transform: none; box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+    }
+
+    /* ── Active/tap states for touch (replaces hover feedback) ── */
+    @media (hover: none) {
+      .btn-red:active    { background: #C0142A; transform: scale(0.97); }
+      .btn-ghost:active  { border-color: #E8192C; color: #E8192C; transform: scale(0.97); }
+      .menu-card:active  { transform: scale(0.98); }
+      .wa-float:active   { transform: scale(0.93); }
+    }
+
+    /* ── Mobile layout fixes ── */
+    @media (max-width: 767px) {
+      /* Prevent hero tag from overflowing on small screens */
+      .tag.hero-anim-1 { font-size: 9px; white-space: normal; line-height: 1.5; text-align: left; }
+
+      /* Prevent Instagram embeds from overflowing */
+      .instagram-media { min-width: 0 !important; width: 100% !important; }
+
+      /* Tighter section padding on phones */
+      section { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+
+      /* Stack hero buttons full-width on tiny screens */
+      @media (max-width: 400px) {
+        .hero-anim-4 { flex-direction: column; }
+        .hero-anim-4 a { width: 100%; justify-content: center; }
+      }
+    }
+
+    /* ── Prevent Instagram embeds horizontal overflow ── */
+    .instagram-media { max-width: 100% !important; }
+
+    /* ── Google Maps iframe touch support ── */
+    iframe { touch-action: pan-x pan-y; }
+
+    /* ── Prevent text size inflation on orientation change (iOS) ── */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    /* ── Smooth font rendering on mobile ── */
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   </style>
 </head>
 
@@ -423,7 +513,7 @@
              style="border: 1px solid rgba(255,255,255,0.06);">
           <div class="h-40 relative overflow-hidden"
                style="background: linear-gradient(135deg, #3d1808 0%, #5a2208 50%, #3d1808 100%);">
-            <img src="images/alitas.png" alt="Alitas"
+            <img src="images/alitas.png" alt="Alitas" loading="lazy"
                  class="absolute inset-0 w-full h-full object-cover"
                  onerror="this.remove()">
           </div>
@@ -437,7 +527,7 @@
              style="box-shadow: 0 32px 64px rgba(0,0,0,0.7), 0 0 0 1px rgba(232,25,44,0.22), 0 0 40px rgba(232,25,44,0.08);">
           <div class="h-56 relative overflow-hidden"
                style="background: linear-gradient(135deg, #3d1a08 0%, #6b2810 40%, #3d0d08 100%);">
-            <img src="images/torta.png" alt="Tortas de Pierna"
+            <img src="images/torta.png" alt="Tortas de Pierna" loading="lazy"
                  class="absolute inset-0 w-full h-full object-cover"
                  onerror="this.remove()">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10"></div>
@@ -490,7 +580,7 @@
       <!-- IMAGE: drop images/torta.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d1">
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#3d1808,#6b2810,#3d0808);">
-          <img src="images/torta.png" alt="Tortas de Pierna"
+          <img src="images/torta.png" alt="Tortas de Pierna" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
                onerror="this.remove()">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
@@ -513,7 +603,7 @@
       <!-- IMAGE: drop images/gorditas.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d2">
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#2d1f08,#4a3410,#2d1a08);">
-          <img src="images/gorditas.png" alt="Gorditas"
+          <img src="images/gorditas.png" alt="Gorditas" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
                onerror="this.remove()">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
@@ -536,7 +626,7 @@
       <!-- IMAGE: drop images/tostadas.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d3">
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#1a2808,#2d4210,#1a2808);">
-          <img src="images/tostadas.png" alt="Tostadas"
+          <img src="images/tostadas.png" alt="Tostadas" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
                onerror="this.remove()">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
@@ -559,7 +649,7 @@
       <!-- IMAGE: drop images/hotdog.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d4">
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#1a0820,#2d1030,#1a0820);">
-          <img src="images/hotdog.png" alt="Hot-Dog"
+          <img src="images/hotdog.png" alt="Hot-Dog" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
                onerror="this.remove()">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
@@ -581,7 +671,7 @@
       <!-- IMAGE: drop images/salchipapas.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d1">
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#2d2808,#473e10,#2d2808);">
-          <img src="images/salchipapas.png" alt="Salchipapas"
+          <img src="images/salchipapas.png" alt="Salchipapas" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
                onerror="this.remove()">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
@@ -604,7 +694,7 @@
       <!-- IMAGE: drop images/salchiboneless.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d2">
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#2d0808,#4a1010,#2d0808);">
-          <img src="images/salchiboneless.png" alt="Salchiboneless"
+          <img src="images/salchiboneless.png" alt="Salchiboneless" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
                onerror="this.remove()">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
@@ -626,7 +716,7 @@
       <!-- IMAGE: drop images/alitas.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d3">
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#3d1808,#5a2208,#3d1808);">
-          <img src="images/alitas.png" alt="Alitas"
+          <img src="images/alitas.png" alt="Alitas" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
                onerror="this.remove()">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
@@ -649,7 +739,7 @@
       <!-- IMAGE: drop images/boneless.jpg from your Instagram to activate -->
       <div class="menu-card reveal reveal-d4">
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#1a0828,#2d1040,#1a0828);">
-          <img src="images/boneless.jpg" alt="Boneless"
+          <img src="images/boneless.jpg" alt="Boneless" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
                onerror="this.remove()">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
