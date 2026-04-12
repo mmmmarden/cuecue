@@ -585,6 +585,165 @@
     @media (max-width: 639px) {
       .text-\[9px\], .text-\[10px\], .text-\[10\.5px\], .text-\[8\.5px\] { font-size: 10px !important; }
     }
+
+    /* ═══════════════════════════════════════════════
+       PREMIUM MOBILE INTERACTIVITY
+    ═══════════════════════════════════════════════ */
+
+    /* ── Menu cards: horizontal swipe carousel on mobile ── */
+    @media (max-width: 639px) {
+      #menu .grid.grid-cols-1 {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 1rem !important;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+        padding-bottom: 1.5rem;
+        margin-left: -1.25rem;
+        margin-right: -1.25rem;
+        scrollbar-width: none;
+        cursor: grab;
+      }
+      #menu .grid.grid-cols-1::-webkit-scrollbar { display: none; }
+      #menu .grid.grid-cols-1 .menu-card {
+        flex: 0 0 78%;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+      }
+    }
+
+    /* ── Carousel dot indicators ── */
+    #menu-dots {
+      display: none;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 1rem;
+    }
+    @media (max-width: 639px) { #menu-dots { display: flex; } }
+    .menu-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transition: background .3s, transform .3s, width .3s;
+      cursor: pointer;
+    }
+    .menu-dot.active {
+      background: #E8192C;
+      width: 20px;
+      border-radius: 3px;
+    }
+
+    /* ── Touch spark particles ── */
+    .touch-spark {
+      position: fixed;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99990;
+      animation: spark-out .6s ease-out forwards;
+    }
+    @keyframes spark-out {
+      0%   { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    /* ── Spring button press ── */
+    .btn-red:active, .btn-ghost:active {
+      transform: scale(0.95) !important;
+      transition: transform 0.1s cubic-bezier(0.34,1.56,0.64,1) !important;
+    }
+
+    /* ── Card spring on mobile tap ── */
+    @media (hover: none) {
+      .menu-card:active {
+        transform: scale(0.97) !important;
+        transition: transform .15s cubic-bezier(0.34,1.56,0.64,1) !important;
+      }
+    }
+
+    /* ── Long press ripple ring ── */
+    .long-press-ring {
+      position: absolute; inset: 0;
+      border: 2px solid rgba(232,25,44,0);
+      border-radius: 14px;
+      pointer-events: none;
+      transition: border-color .3s, box-shadow .3s;
+      z-index: 50;
+    }
+    .menu-card.pressing .long-press-ring {
+      border-color: rgba(232,25,44,.7);
+      box-shadow: inset 0 0 20px rgba(232,25,44,.15);
+    }
+
+    /* ── Gyro card tilt transition ── */
+    .gyro-layer {
+      transition: transform .1s linear;
+      will-change: transform;
+    }
+
+    /* ── Share button (mobile) ── */
+    #share-btn {
+      display: none;
+      position: fixed;
+      top: 50%;
+      right: -40px;
+      transform: translateY(-50%) rotate(-90deg);
+      background: rgba(232,25,44,.15);
+      border: 1px solid rgba(232,25,44,.35);
+      color: #E8192C;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px 20px 0 0;
+      z-index: 100;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: right .3s, background .2s;
+    }
+    @media (max-width: 767px) { #share-btn { display: block; } }
+    #share-btn:active { background: rgba(232,25,44,.3); }
+
+    /* ── Scroll-snap sections (mobile) ── */
+    @media (max-width: 639px) {
+      .section-snap { scroll-margin-top: 70px; }
+    }
+
+    /* ── Overscroll bounce color ── */
+    html { background-color: #090909; }
+
+    /* ── Hero swipe hint arrow ── */
+    #swipe-hint {
+      display: none;
+      position: absolute;
+      bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,.35);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      animation: hint-bob 2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 10;
+    }
+    @media (max-width: 639px) { #swipe-hint { display: flex; flex-direction: column; align-items: center; gap: 4px; } }
+    @keyframes hint-bob { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(6px);} }
+
+    /* ── Pedir button bigger on mobile ── */
+    @media (max-width: 639px) {
+      a[data-wa-msg] {
+        width: 100%;
+        justify-content: center;
+        padding: 0.6rem 1rem !important;
+        font-size: 13px !important;
+        border-radius: 8px !important;
+      }
+    }
   </style>
 </head>
 
@@ -593,6 +752,9 @@
 <!-- ╔══════════════════════════════════════════════════════════════╗ -->
 <!-- ║  FLOATING WHATSAPP BUTTON                                   ║ -->
 <!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<!-- Share button (mobile) -->
+<button id="share-btn" aria-label="Compartir">📤 Compartir</button>
+
 <a href="https://wa.me/526731147816?text=Hola!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8C%AE"
    target="_blank" rel="noopener" class="wa-float" aria-label="Ordenar por WhatsApp">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" class="w-7 h-7">
@@ -790,6 +952,12 @@
     <span class="text-[9px] text-gray-500 uppercase tracking-[0.22em]">Scroll</span>
     <div class="w-px h-10 bg-gradient-to-b from-red to-transparent"></div>
   </div>
+
+  <!-- Swipe / scroll hint -->
+  <div id="swipe-hint">
+    <span>Desliza</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
 </section>
 
 <hr class="hr-red" />
@@ -819,6 +987,7 @@
       <!-- ── CARD: Jamón y Queso Americano ── -->
       <!-- IMAGE: drop images/torta.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d1">
+        <div class="long-press-ring"></div>
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#3d1808,#6b2810,#3d0808);">
           <img src="images/torta.png" alt="Jamón y Queso Americano" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
@@ -842,6 +1011,7 @@
       <!-- ── CARD: Gorditas ── -->
       <!-- IMAGE: drop images/gorditas.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d2">
+        <div class="long-press-ring"></div>
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#2d1f08,#4a3410,#2d1a08);">
           <img src="images/gorditas.png" alt="Gorditas" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
@@ -865,6 +1035,7 @@
       <!-- ── CARD: Tostadas ── -->
       <!-- IMAGE: drop images/tostadas.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d3">
+        <div class="long-press-ring"></div>
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#1a2808,#2d4210,#1a2808);">
           <img src="images/tostadas.png" alt="Tostadas" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
@@ -888,6 +1059,7 @@
       <!-- ── CARD: Hot-Dog ── -->
       <!-- IMAGE: drop images/hotdog.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d4">
+        <div class="long-press-ring"></div>
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#1a0820,#2d1030,#1a0820);">
           <img src="images/hotdog.png" alt="Hot-Dog" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
@@ -910,6 +1082,7 @@
       <!-- ── CARD: Salchipapas ── -->
       <!-- IMAGE: drop images/salchipapas.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d1">
+        <div class="long-press-ring"></div>
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#2d2808,#473e10,#2d2808);">
           <img src="images/salchipapas.png" alt="Salchipapas" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
@@ -933,6 +1106,7 @@
       <!-- ── CARD: Salchiboneless ── -->
       <!-- IMAGE: drop images/salchiboneless.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d2">
+        <div class="long-press-ring"></div>
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#2d0808,#4a1010,#2d0808);">
           <img src="images/salchiboneless.png" alt="Salchiboneless" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
@@ -955,6 +1129,7 @@
       <!-- ── CARD: Alitas ── -->
       <!-- IMAGE: drop images/alitas.png from your Instagram to activate -->
       <div class="menu-card reveal reveal-d3">
+        <div class="long-press-ring"></div>
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#3d1808,#5a2208,#3d1808);">
           <img src="images/alitas.png" alt="Alitas" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
@@ -978,6 +1153,7 @@
       <!-- ── CARD: Boneless ── -->
       <!-- IMAGE: drop images/boneless.jpg from your Instagram to activate -->
       <div class="menu-card reveal reveal-d4">
+        <div class="long-press-ring"></div>
         <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#1a0828,#2d1040,#1a0828);">
           <img src="images/boneless.jpg" alt="Boneless" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover z-10"
@@ -999,6 +1175,9 @@
       </div>
 
     </div>
+
+    <!-- Carousel dots (mobile only) -->
+    <div id="menu-dots"></div>
 
     <!-- Full menu CTA -->
     <div class="text-center mt-12 reveal">
@@ -1419,16 +1598,15 @@
   }, { passive:true });
 
   // ── Mobile menu ─────────────────────────────────────────────────
-  const ham = document.getElementById('ham');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const closeMob   = document.getElementById('close-mob');
-  const overlay    = document.getElementById('mob-overlay');
+  const ham=document.getElementById('ham'), mobileMenu=document.getElementById('mobile-menu');
+  const closeMob=document.getElementById('close-mob'), overlay=document.getElementById('mob-overlay');
   const h1=document.getElementById('h1'), h2=document.getElementById('h2'), h3=document.getElementById('h3');
   function openNav() {
     mobileMenu.classList.add('open'); overlay.classList.remove('hidden');
     document.body.style.overflow='hidden';
     h1.style.transform='rotate(45deg) translate(5px,5px)'; h2.style.opacity='0';
     h3.style.transform='rotate(-45deg) translate(4px,-5px)'; h3.style.width='24px';
+    if(navigator.vibrate) navigator.vibrate(8);
   }
   function closeNav() {
     mobileMenu.classList.remove('open'); overlay.classList.add('hidden');
@@ -1443,7 +1621,7 @@
 
   // ── Scroll reveal ────────────────────────────────────────────────
   const ro = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold:0.08, rootMargin:'0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
 
@@ -1451,7 +1629,7 @@
   const navLinks = document.querySelectorAll('.nav-link');
   const ao = new IntersectionObserver(entries => {
     entries.forEach(e => {
-      if (e.isIntersecting)
+      if(e.isIntersecting)
         navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id));
     });
   }, { threshold:0.35 });
@@ -1461,165 +1639,258 @@
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', function(e) {
       const t = document.querySelector(this.getAttribute('href'));
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
+      if(t){ e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
     });
   });
 
   // ── Custom cursor (desktop only) ─────────────────────────────────
-  if (window.matchMedia('(pointer:fine)').matches) {
-    const dot  = document.createElement('div'); dot.id  = 'cursor-dot';
-    const ring = document.createElement('div'); ring.id = 'cursor-ring';
-    document.body.append(dot, ring);
-    let mx=-100, my=-100, rx=-100, ry=-100;
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx - 4  + 'px';
-      dot.style.top  = my - 4  + 'px';
+  if(window.matchMedia('(pointer:fine)').matches) {
+    const dot=document.createElement('div'); dot.id='cursor-dot';
+    const ring=document.createElement('div'); ring.id='cursor-ring';
+    document.body.append(dot,ring);
+    let mx=-100,my=-100,rx=-100,ry=-100;
+    document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; dot.style.left=mx-4+'px'; dot.style.top=my-4+'px'; });
+    (function lagRing(){ rx+=(mx-rx)*.11; ry+=(my-ry)*.11; ring.style.left=rx-17+'px'; ring.style.top=ry-17+'px'; requestAnimationFrame(lagRing); })();
+    document.querySelectorAll('a,button,.menu-card,.promo-card').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ dot.classList.add('grow'); ring.classList.add('grow'); });
+      el.addEventListener('mouseleave',()=>{ dot.classList.remove('grow'); ring.classList.remove('grow'); });
     });
-    (function lagRing() {
-      rx += (mx - rx) * 0.11;
-      ry += (my - ry) * 0.11;
-      ring.style.left = rx - 17 + 'px';
-      ring.style.top  = ry - 17 + 'px';
-      requestAnimationFrame(lagRing);
-    })();
-    document.querySelectorAll('a,button,.menu-card,.promo-card').forEach(el => {
-      el.addEventListener('mouseenter', () => { dot.classList.add('grow'); ring.classList.add('grow'); });
-      el.addEventListener('mouseleave', () => { dot.classList.remove('grow'); ring.classList.remove('grow'); });
-    });
-    // Hide default cursor on desktop
-    document.body.style.cursor = 'none';
-    document.querySelectorAll('a,button').forEach(el => el.style.cursor = 'none');
+    document.body.style.cursor='none';
+    document.querySelectorAll('a,button').forEach(el=>el.style.cursor='none');
   }
 
-  // ── 3D card tilt ─────────────────────────────────────────────────
-  if (window.matchMedia('(hover:hover)').matches) {
-    document.querySelectorAll('.menu-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect();
-        const x = ((e.clientX - r.left) / r.width  - 0.5) * 10;
-        const y = ((e.clientY - r.top)  / r.height - 0.5) * 10;
-        card.style.transform = `perspective(700px) rotateY(${x}deg) rotateX(${-y}deg) translateY(-6px) scale(1.01)`;
+  // ── 3D card tilt (desktop) ───────────────────────────────────────
+  if(window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.menu-card').forEach(card=>{
+      card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        const x=((e.clientX-r.left)/r.width-.5)*10;
+        const y=((e.clientY-r.top)/r.height-.5)*10;
+        card.style.transform=`perspective(700px) rotateY(${x}deg) rotateX(${-y}deg) translateY(-6px) scale(1.01)`;
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-        card.style.transition = 'transform .5s cubic-bezier(.25,.46,.45,.94), box-shadow .3s';
-        setTimeout(() => card.style.transition = '', 500);
-      });
+      card.addEventListener('mouseleave',()=>{ card.style.transform=''; });
     });
   }
 
-  // ── Magnetic buttons ─────────────────────────────────────────────
-  if (window.matchMedia('(hover:hover)').matches) {
-    document.querySelectorAll('.btn-red,.btn-ghost').forEach(btn => {
-      btn.addEventListener('mousemove', e => {
-        const r = btn.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width  / 2) * 0.22;
-        const y = (e.clientY - r.top  - r.height / 2) * 0.22;
-        btn.style.transform = `translate(${x}px,${y - 2}px)`;
+  // ── Magnetic buttons (desktop) ───────────────────────────────────
+  if(window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.btn-red,.btn-ghost').forEach(btn=>{
+      btn.addEventListener('mousemove',e=>{
+        const r=btn.getBoundingClientRect();
+        const x=(e.clientX-r.left-r.width/2)*.22;
+        const y=(e.clientY-r.top-r.height/2)*.22;
+        btn.style.transform=`translate(${x}px,${y-2}px)`;
       });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+      btn.addEventListener('mouseleave',()=>{ btn.style.transform=''; });
     });
   }
 
   // ── Ripple on click ──────────────────────────────────────────────
-  document.querySelectorAll('.btn-red,.btn-ghost').forEach(btn => {
-    btn.addEventListener('click', e => {
-      const r = btn.getBoundingClientRect();
-      const rip = document.createElement('span');
-      rip.className = 'ripple';
-      const size = Math.max(r.width, r.height);
-      rip.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-r.left-size/2}px;top:${e.clientY-r.top-size/2}px`;
-      btn.appendChild(rip);
-      setTimeout(() => rip.remove(), 700);
+  document.querySelectorAll('.btn-red,.btn-ghost').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      const r=btn.getBoundingClientRect();
+      const rip=document.createElement('span'); rip.className='ripple';
+      const size=Math.max(r.width,r.height);
+      rip.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-r.left-size/2}px;top:${e.clientY-r.top-size/2}px`;
+      btn.appendChild(rip); setTimeout(()=>rip.remove(),700);
     });
   });
 
-  // ── Counter animation for stats ──────────────────────────────────
-  const counters = document.querySelectorAll('.stat-counter');
-  if (counters.length) {
-    const countObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        const target = +el.dataset.target;
-        const suffix = el.dataset.suffix || '';
-        const dur = 1800;
-        const start = performance.now();
-        (function tick(now) {
-          const p = Math.min((now - start) / dur, 1);
-          const ease = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(ease * target) + suffix;
-          if (p < 1) requestAnimationFrame(tick);
-        })(start);
-        countObs.unobserve(el);
+  // ── Counter animation ────────────────────────────────────────────
+  const counters=document.querySelectorAll('.stat-counter');
+  if(counters.length){
+    const co=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting) return;
+        const el=e.target, target=+el.dataset.target, suffix=el.dataset.suffix||'', dur=1800, start=performance.now();
+        (function tick(now){ const p=Math.min((now-start)/dur,1),ease=1-Math.pow(1-p,3); el.textContent=Math.round(ease*target)+suffix; if(p<1) requestAnimationFrame(tick); })(start);
+        co.unobserve(el);
       });
-    }, { threshold:0.7 });
-    counters.forEach(c => countObs.observe(c));
+    },{threshold:.7});
+    counters.forEach(c=>co.observe(c));
   }
 
-  // ── Floating ember particles ─────────────────────────────────────
-  const canvas = document.getElementById('ember-canvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
-    const hero = document.getElementById('hero');
-    function resizeCanvas() {
-      canvas.width  = hero.offsetWidth;
-      canvas.height = hero.offsetHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas, { passive:true });
-
-    class Ember {
-      constructor(spread) {
-        this.reset(spread);
-      }
-      reset(spread) {
-        this.x    = Math.random() * canvas.width;
-        this.y    = spread ? Math.random() * canvas.height : canvas.height + 8;
-        this.r    = Math.random() * 1.8 + 0.4;
-        this.vy   = -(Math.random() * 1.2 + 0.4);
-        this.vx   = (Math.random() - 0.5) * 0.7;
-        this.life = 0;
-        this.max  = Math.random() * 140 + 80;
-        this.hue  = Math.random() * 25 + 5;  // 5-30 = orange-red
-      }
-      step() {
-        this.x += this.vx + Math.sin(this.life * 0.05) * 0.4;
-        this.y += this.vy;
-        this.life++;
-        if (this.life > this.max || this.y < -10) this.reset(false);
-      }
-      draw() {
-        const a = (1 - this.life / this.max) * 0.6;
-        ctx.save();
-        ctx.globalAlpha = a;
-        ctx.shadowBlur  = 6;
-        ctx.shadowColor = `hsl(${this.hue},95%,60%)`;
-        ctx.fillStyle   = `hsl(${this.hue},95%,65%)`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    const embers = Array.from({ length: 45 }, () => new Ember(true));
-    (function loop() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      embers.forEach(em => { em.step(); em.draw(); });
-      requestAnimationFrame(loop);
-    })();
+  // ── Ember particles (hero canvas) ────────────────────────────────
+  const canvas=document.getElementById('ember-canvas');
+  if(canvas){
+    const ctx=canvas.getContext('2d'), hero=document.getElementById('hero');
+    function rsz(){ canvas.width=hero.offsetWidth; canvas.height=hero.offsetHeight; }
+    rsz(); window.addEventListener('resize',rsz,{passive:true});
+    class Ember{ constructor(s){ this.reset(s); } reset(s){ this.x=Math.random()*canvas.width; this.y=s?Math.random()*canvas.height:canvas.height+8; this.r=Math.random()*1.8+.4; this.vy=-(Math.random()*1.2+.4); this.vx=(Math.random()-.5)*.7; this.life=0; this.max=Math.random()*140+80; this.hue=Math.random()*25+5; } step(){ this.x+=this.vx+Math.sin(this.life*.05)*.4; this.y+=this.vy; this.life++; if(this.life>this.max||this.y<-10) this.reset(false); } draw(){ const a=(1-this.life/this.max)*.6; ctx.save(); ctx.globalAlpha=a; ctx.shadowBlur=6; ctx.shadowColor=`hsl(${this.hue},95%,60%)`; ctx.fillStyle=`hsl(${this.hue},95%,65%)`; ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fill(); ctx.restore(); } }
+    const embers=Array.from({length:45},()=>new Ember(true));
+    (function loop(){ ctx.clearRect(0,0,canvas.width,canvas.height); embers.forEach(em=>{em.step();em.draw();}); requestAnimationFrame(loop); })();
   }
 
-  // ── Parallax on hero background elements ────────────────────────
-  const heroSection = document.getElementById('hero');
-  if (heroSection && window.matchMedia('(hover:hover)').matches) {
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      const grid = heroSection.querySelector('[style*="background-image: linear-gradient"]');
-      if (grid) grid.style.transform = `translateY(${y * 0.18}px)`;
+  // ── Parallax hero grid (desktop) ─────────────────────────────────
+  const heroSec=document.getElementById('hero');
+  if(heroSec&&window.matchMedia('(hover:hover)').matches){
+    window.addEventListener('scroll',()=>{
+      const y=window.scrollY;
+      const grid=heroSec.querySelector('[style*="background-image: linear-gradient"]');
+      if(grid) grid.style.transform=`translateY(${y*.18}px)`;
+    },{passive:true});
+  }
+
+  // ════════════════════════════════════════════════════════════════
+  // MOBILE-SPECIFIC PREMIUM INTERACTIONS
+  // ════════════════════════════════════════════════════════════════
+
+  const isMobile = window.matchMedia('(hover:none)').matches;
+
+  // ── Touch spark particles ─────────────────────────────────────────
+  if(isMobile){
+    function spawnSparks(cx, cy) {
+      const colors = ['#E8192C','#ff6b35','#ffaa00','#ff3347','#ffffff'];
+      for(let i=0; i<6; i++){
+        const spark = document.createElement('div');
+        spark.className = 'touch-spark';
+        const angle = (Math.PI*2/6)*i + Math.random()*.5;
+        const dist  = 30 + Math.random()*40;
+        spark.style.cssText = `
+          left:${cx}px; top:${cy}px;
+          background:${colors[Math.floor(Math.random()*colors.length)]};
+          --tx:${Math.cos(angle)*dist}px;
+          --ty:${Math.sin(angle)*dist}px;
+          width:${3+Math.random()*4}px;
+          height:${3+Math.random()*4}px;
+        `;
+        document.body.appendChild(spark);
+        setTimeout(()=>spark.remove(), 650);
+      }
+    }
+    document.addEventListener('touchstart', e => {
+      const t = e.touches[0];
+      // Only spawn on interactive elements or hero
+      const target = document.elementFromPoint(t.clientX, t.clientY);
+      if(target && (target.closest('a,button,.menu-card,.btn-red,.wa-float'))) {
+        spawnSparks(t.clientX, t.clientY);
+      }
     }, { passive:true });
+  }
+
+  // ── Haptic feedback on CTA taps ──────────────────────────────────
+  if(isMobile && navigator.vibrate){
+    document.querySelectorAll('.btn-red,.wa-float,a[data-wa-msg]').forEach(el=>{
+      el.addEventListener('touchstart',()=> navigator.vibrate(8), {passive:true});
+    });
+    document.querySelectorAll('.btn-ghost').forEach(el=>{
+      el.addEventListener('touchstart',()=> navigator.vibrate(5), {passive:true});
+    });
+  }
+
+  // ── Horizontal menu carousel + dots ──────────────────────────────
+  if(isMobile){
+    const menuGrid  = document.querySelector('#menu .grid');
+    const dotsWrap  = document.getElementById('menu-dots');
+    const cards     = document.querySelectorAll('#menu .menu-card');
+
+    if(menuGrid && dotsWrap && cards.length){
+      // Create dots
+      cards.forEach((_,i)=>{
+        const dot = document.createElement('div');
+        dot.className = 'menu-dot' + (i===0?' active':'');
+        dot.addEventListener('click',()=>{
+          cards[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+        });
+        dotsWrap.appendChild(dot);
+      });
+
+      // Update active dot on scroll
+      const dots = dotsWrap.querySelectorAll('.menu-dot');
+      function updateDots(){
+        const scrollLeft = menuGrid.scrollLeft;
+        const cardWidth  = cards[0].offsetWidth + 16; // gap
+        const idx = Math.round(scrollLeft / cardWidth);
+        dots.forEach((d,i)=> d.classList.toggle('active', i===idx));
+      }
+      menuGrid.addEventListener('scroll', updateDots, {passive:true});
+
+      // Drag scroll
+      let isDown=false, startX, scrollStart;
+      menuGrid.addEventListener('touchstart', e=>{ isDown=true; startX=e.touches[0].pageX; scrollStart=menuGrid.scrollLeft; },{passive:true});
+      menuGrid.addEventListener('touchend',   ()=>{ isDown=false; },{passive:true});
+    }
+  }
+
+  // ── Long press to order on menu cards ────────────────────────────
+  if(isMobile){
+    document.querySelectorAll('.menu-card').forEach(card=>{
+      let pressTimer;
+      const orderLink = card.querySelector('a[data-wa-msg]');
+
+      card.addEventListener('touchstart', ()=>{
+        card.classList.add('pressing');
+        pressTimer = setTimeout(()=>{
+          if(orderLink){
+            if(navigator.vibrate) navigator.vibrate([15,30,15]);
+            orderLink.click();
+          }
+        }, 600);
+      }, {passive:true});
+
+      card.addEventListener('touchend',   ()=>{ card.classList.remove('pressing'); clearTimeout(pressTimer); },{passive:true});
+      card.addEventListener('touchmove',  ()=>{ card.classList.remove('pressing'); clearTimeout(pressTimer); },{passive:true});
+    });
+  }
+
+  // ── Gyroscope card parallax ──────────────────────────────────────
+  if(isMobile){
+    function startGyro(){
+      window.addEventListener('deviceorientation', e=>{
+        const x = Math.max(-1, Math.min(1, (e.gamma||0)/25));
+        const y = Math.max(-1, Math.min(1, ((e.beta||45)-45)/25));
+        // Parallax on hero background elements
+        const orbs = document.querySelectorAll('.hero-orb');
+        orbs.forEach((orb,i)=>{
+          const factor = (i+1)*6;
+          orb.style.transform = `translate(${x*factor}px,${y*factor}px)`;
+        });
+        // Subtle parallax on ember canvas
+        if(canvas) canvas.style.transform = `translate(${x*4}px,${y*4}px)`;
+      }, {passive:true});
+    }
+
+    if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+      // iOS 13+ needs permission — request on first interaction
+      document.addEventListener('touchstart', function reqPerm(){
+        DeviceOrientationEvent.requestPermission().then(s=>{ if(s==='granted') startGyro(); }).catch(()=>{});
+        document.removeEventListener('touchstart', reqPerm);
+      }, {once:true, passive:true});
+    } else {
+      startGyro();
+    }
+  }
+
+  // ── Web Share API button ─────────────────────────────────────────
+  const shareBtn = document.getElementById('share-btn');
+  if(shareBtn){
+    if(navigator.share){
+      shareBtn.addEventListener('click', async ()=>{
+        if(navigator.vibrate) navigator.vibrate(10);
+        try {
+          await navigator.share({
+            title: 'Cue Cue Cenaduría 🌮',
+            text: '¡Los mejores antojitos de Guasave! Alitas, tortas, hot-dogs y más. Abiertos Jue–Lun 6PM–1AM',
+            url: window.location.href
+          });
+        } catch(e){}
+      });
+    } else {
+      shareBtn.style.display='none';
+    }
+  }
+
+  // ── Swipe down on mobile menu to close ──────────────────────────
+  let menuSwipeStart=0;
+  mobileMenu.addEventListener('touchstart',e=>{ menuSwipeStart=e.touches[0].clientY; },{passive:true});
+  mobileMenu.addEventListener('touchend',e=>{
+    if(e.changedTouches[0].clientY - menuSwipeStart > 60) closeNav();
+  },{passive:true});
+
+  // ── Hide swipe hint on first scroll ─────────────────────────────
+  const swipeHint = document.getElementById('swipe-hint');
+  if(swipeHint){
+    window.addEventListener('scroll',()=>{ swipeHint.style.opacity='0'; swipeHint.style.transition='opacity .5s'; },{once:true,passive:true});
   }
 </script>
 
