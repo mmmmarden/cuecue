@@ -1,0 +1,44 @@
+╔══════════════════════════════════════════════════════════════════╗
+║   CUE CUE CENADURÍA — Carpeta de imágenes                       ║
+╚══════════════════════════════════════════════════════════════════╝
+
+Descarga tus fotos de Instagram y ponlas aquí con estos nombres
+exactos. Las imágenes aparecerán automáticamente en el sitio.
+
+MENÚ (tarjetas de platillos)
+─────────────────────────────
+  torta.jpg           → Tortas de Pierna Estilo Juan
+  gorditas.jpg        → Gorditas Res y Pollo
+  tostadas.jpg        → Tostadas Res y Pollo
+  hotdog.jpg          → Hot-Dog Especiales y con Camarón
+  salchipapas.jpg     → Salchipapas Normales y con Camarón
+  salchiboneless.jpg  → Salchiboneless BBQ/Hot/Búfalo
+  alitas.jpg          → Alitas BBQ/Hot/Búfalo
+  boneless.jpg        → Boneless
+
+GALERÍA (sección "Nuestra Feed")
+──────────────────────────────────
+  gallery-1.jpg       → foto grande (usa la más apetitosa)
+  gallery-2.jpg       → hot-dog
+  gallery-3.jpg       → salchipapas
+  gallery-4.jpg       → alitas
+  gallery-5.jpg       → gorditas
+  gallery-6.jpg       → tostadas
+
+TIPS
+────
+• Cualquier formato sirve (.jpg .jpeg .png .webp) — solo cambia la
+  extensión en index.html si usas .png o .webp.
+• Tamaño recomendado: mínimo 800×600 px, máximo 2 MB por foto.
+• Si falta una imagen, el fondo de color se muestra como respaldo.
+
+NÚMERO DE WHATSAPP
+──────────────────
+Abre index.html, busca esta línea cerca del final:
+
+    const WA = '521XXXXXXXXXX';
+
+Reemplaza 521XXXXXXXXXX con tu número real.
+✅ Ya configurado: const WA = '526731147816';  (673 114 7816)
+
+══════════════════════════════════════════════════════════════════════

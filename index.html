@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cue Cue Cenaduría — El antojo empieza aquí</title>
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Bebas Neue (display) + Caveat (script accent) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            red:    { DEFAULT: '#E8192C', dark: '#C0142A', glow: '#FF1A2E' },
+            dark:   { DEFAULT: '#090909', 2: '#0d0d0d', 3: '#111111' },
+            card:   { DEFAULT: '#1a1a1a', hover: '#222222' },
+          },
+          fontFamily: {
+            display: ['"Bebas Neue"', 'sans-serif'],
+            script:  ['"Caveat"', 'cursive'],
+            body:    ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    /* ── Custom scrollbar ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #090909; }
+    ::-webkit-scrollbar-thumb { background: #E8192C; border-radius: 3px; }
+
+    body {
+      background: #090909;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Grain texture overlay for hero ── */
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Nav ── */
+    #navbar {
+      transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(9,9,9,0.96) !important;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(232,25,44,0.18), 0 4px 20px rgba(0,0,0,0.5);
+      padding-top: 12px !important;
+      padding-bottom: 12px !important;
+    }
+    .nav-link {
+      position: relative;
+      color: #6B7280;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: #E8192C;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* ── Mobile menu ── */
+    #mobile-menu {
+      transform: translateX(110%);
+      transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    }
+    #mobile-menu.open { transform: translateX(0); }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+    .reveal-d4 { transition-delay: 0.32s; }
+
+    /* ── Buttons ── */
+    .btn-red {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #E8192C;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 30px;
+      border-radius: 3px;
+      transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
+    }
+    .btn-red:hover {
+      background: #C0142A;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(232,25,44,0.35);
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      border-radius: 3px;
+      transition: border-color 0.22s, color 0.22s, transform 0.22s;
+    }
+    .btn-ghost:hover {
+      border-color: #E8192C;
+      color: #E8192C;
+      transform: translateY(-2px);
+    }
+
+    /* ── Tag pill ── */
+    .tag {
+      display: inline-block;
+      background: rgba(232,25,44,0.12);
+      color: #E8192C;
+      border: 1px solid rgba(232,25,44,0.28);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 2px;
+    }
+
+    /* ── Red gradient line divider ── */
+    .hr-red {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #E8192C 40%, #E8192C 60%, transparent 100%);
+      border: none;
+    }
+
+    /* ── Menu cards ── */
+    .menu-card {
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), box-shadow 0.28s;
+    }
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 44px rgba(0,0,0,0.5), 0 0 0 1px rgba(232,25,44,0.18), 0 0 30px rgba(232,25,44,0.08);
+    }
+    .menu-card:hover .card-img-overlay { opacity: 1; }
+    .card-img-overlay {
+      opacity: 0;
+      transition: opacity 0.28s;
+    }
+    .price { font-family: 'Bebas Neue', sans-serif; color: #E8192C; font-size: 1.6rem; letter-spacing: 0.04em; }
+
+    /* ── Promo cards ── */
+    .promo-card {
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.28s ease;
+      position: relative;
+    }
+    .promo-card:hover { transform: scale(1.025); }
+    .promo-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: conic-gradient(from 0deg at 70% 30%, transparent 0deg, rgba(232,25,44,0.04) 60deg, transparent 120deg);
+      animation: spin-slow 10s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+    /* ── Gallery ── */
+    .gallery-item { border-radius: 14px; overflow: hidden; cursor: pointer; }
+    .gallery-item .g-overlay {
+      position: absolute; inset: 0;
+      background: rgba(232,25,44,0.82);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .gallery-item:hover .g-overlay { opacity: 1; }
+
+    /* ── Hero float animation ── */
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .float-1 { animation: float 6s ease-in-out infinite; }
+    .float-2 { animation: float 8s ease-in-out infinite 1.5s; }
+    .float-3 { animation: float 7s ease-in-out infinite 3s; }
+
+    /* ── WhatsApp floating button ── */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      width: 56px; height: 56px;
+      background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 32px rgba(37,211,102,0.55);
+    }
+
+    /* ── Hero entrance animations ── */
+    @keyframes heroUp { from { opacity:0; transform: translateY(32px); } to { opacity:1; transform: translateY(0); } }
+    .hero-anim-1 { animation: heroUp 0.7s ease 0.1s both; }
+    .hero-anim-2 { animation: heroUp 0.7s ease 0.22s both; }
+    .hero-anim-3 { animation: heroUp 0.7s ease 0.36s both; }
+    .hero-anim-4 { animation: heroUp 0.7s ease 0.5s both; }
+    .hero-anim-5 { animation: heroUp 0.7s ease 0.64s both; }
+
+    /* ── Section heading ── */
+    .section-heading { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.08em; line-height: 1; }
+
+    /* ── Feature chip ── */
+    .chip {
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex; align-items: center; gap: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .chip:hover {
+      border-color: rgba(232,25,44,0.25);
+      box-shadow: 0 4px 16px rgba(232,25,44,0.06);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════════╗ -->
+<!-- ║  FLOATING WHATSAPP BUTTON                                   ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<a href="https://wa.me/526731147816?text=Hola!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8C%AE"
+   target="_blank" rel="noopener" class="wa-float" aria-label="Ordenar por WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" class="w-7 h-7">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347z"/>
+    <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.524 3.66 1.438 5.168L2 22l4.979-1.417A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.273-1.236l-.307-.182-3.173.900.904-3.078-.200-.317A8 8 0 1112 20z"/>
+  </svg>
+</a>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗ -->
+<!-- ║  NAVIGATION                                                  ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50 py-5 px-5">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 flex-shrink-0">
+      <div class="w-9 h-9 bg-red rounded-full flex items-center justify-center shadow-lg">
+        <span class="font-display text-white text-sm tracking-widest">CC</span>
+      </div>
+      <div class="leading-none">
+        <div class="font-display text-white text-[17px] tracking-[0.18em] leading-none">CUE CUE</div>
+        <div class="text-[8.5px] text-gray-500 tracking-[0.22em] uppercase mt-0.5">CENADURÍA</div>
+      </div>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#menu"       class="nav-link">Menú</a>
+      <a href="#especiales" class="nav-link">Especiales</a>
+      <a href="#galeria"    class="nav-link">Galería</a>
+      <a href="#nosotros"   class="nav-link">Nosotros</a>
+      <a href="#contacto"   class="nav-link">Contacto</a>
+    </div>
+
+    <!-- Desktop CTA -->
+    <a href="https://wa.me/526731147816" target="_blank"
+       class="hidden md:inline-flex btn-red text-xs py-2.5 px-5">
+      Ordenar ahora
+    </a>
+
+    <!-- Hamburger -->
+    <button id="ham" class="md:hidden flex flex-col justify-center gap-[5px] p-2 -mr-2" aria-label="Menú">
+      <span id="h1" class="block w-6 h-[2px] bg-white rounded transition-all origin-center"></span>
+      <span id="h2" class="block w-6 h-[2px] bg-white rounded transition-all"></span>
+      <span id="h3" class="block w-4 h-[2px] bg-white rounded transition-all origin-center"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu drawer -->
+<div id="mobile-menu" class="fixed top-0 right-0 h-full w-72 bg-dark-3 z-[60] flex flex-col p-8 shadow-2xl"
+     style="border-left: 1px solid rgba(232,25,44,0.15);">
+  <button id="close-mob" class="self-end text-gray-500 hover:text-white mb-10 transition-colors">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+  </button>
+  <nav class="flex flex-col gap-7">
+    <a href="#menu"       class="font-display text-white text-3xl tracking-[0.12em] hover:text-red transition-colors mob-link">MENÚ</a>
+    <a href="#especiales" class="font-display text-white text-3xl tracking-[0.12em] hover:text-red transition-colors mob-link">ESPECIALES</a>
+    <a href="#galeria"    class="font-display text-white text-3xl tracking-[0.12em] hover:text-red transition-colors mob-link">GALERÍA</a>
+    <a href="#nosotros"   class="font-display text-white text-3xl tracking-[0.12em] hover:text-red transition-colors mob-link">NOSOTROS</a>
+    <a href="#contacto"   class="font-display text-white text-3xl tracking-[0.12em] hover:text-red transition-colors mob-link">CONTACTO</a>
+  </nav>
+  <div class="mt-auto">
+    <a href="https://wa.me/526731147816" class="btn-red w-full justify-center mob-link">Ordenar ahora</a>
+  </div>
+</div>
+<div id="mob-overlay" class="fixed inset-0 bg-black/60 z-[55] hidden backdrop-blur-sm"></div>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗ -->
+<!-- ║  HERO                                                        ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<section id="hero" class="grain relative min-h-screen flex items-center overflow-hidden">
+  <!-- Layered background -->
+  <div class="absolute inset-0 bg-[#090909]"></div>
+  <!-- Red atmospheric glow -->
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse 90% 70% at 65% 50%, rgba(232,25,44,0.10) 0%, transparent 65%);"></div>
+  <!-- Subtle grid -->
+  <div class="absolute inset-0 opacity-[0.025]"
+       style="background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg,rgba(255,255,255,.6) 1px, transparent 1px); background-size: 56px 56px;"></div>
+  <!-- Vertical line accents -->
+  <div class="absolute left-[8%] top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-red/20 to-transparent hidden lg:block"></div>
+  <div class="absolute right-[8%] top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-red/10 to-transparent hidden lg:block"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-6xl mx-auto px-5 pt-28 pb-20 w-full">
+    <div class="grid lg:grid-cols-[1fr_480px] gap-10 lg:gap-16 items-center">
+
+      <!-- Left: text -->
+      <div>
+        <div class="tag hero-anim-1">📍 Boulevard Independencia 1 &nbsp;·&nbsp; Jue–Lun · 6 PM – 1 AM</div>
+
+        <h1 class="section-heading mt-5 hero-anim-2" style="font-size: clamp(3.8rem, 11vw, 7.5rem);">
+          <span class="block text-white leading-none">EL ANTOJO</span>
+          <span class="block leading-none" style="color:#E8192C; text-shadow: 0 0 60px rgba(232,25,44,0.35);">EMPIEZA</span>
+          <span class="block text-white leading-none">AQUÍ</span>
+        </h1>
+
+        <p class="text-gray-400 text-base lg:text-lg leading-relaxed mt-5 max-w-md hero-anim-3">
+          Antojitos mexicanos que te hacen la boca agua. Gorditas, tortas, alitas, hot-dogs y mucho más —
+          <strong class="text-white font-medium">preparados al momento</strong>, con sazón de cenaduría real.
+        </p>
+
+        <div class="flex flex-wrap gap-4 mt-8 hero-anim-4">
+          <a href="#menu" class="btn-red">
+            Ver menú
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="https://wa.me/526731147816" target="_blank" class="btn-ghost">Ordenar ahora</a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="flex gap-8 mt-12 pt-8 border-t border-white/8 hero-anim-5">
+          <div>
+            <div class="font-display text-red text-[2.2rem] leading-none tracking-wider">10+</div>
+            <div class="text-gray-600 text-[10px] uppercase tracking-widest mt-1">Platillos</div>
+          </div>
+          <div class="w-px bg-white/8"></div>
+          <div>
+            <div class="font-display text-red text-[2.2rem] leading-none tracking-wider">100%</div>
+            <div class="text-gray-600 text-[10px] uppercase tracking-widest mt-1">Sabor real</div>
+          </div>
+          <div class="w-px bg-white/8"></div>
+          <div>
+            <div class="font-display text-red text-[2.2rem] leading-none tracking-wider">7</div>
+            <div class="text-gray-600 text-[10px] uppercase tracking-widest mt-1">Días / semana</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: stacked food cards -->
+      <div class="hidden lg:block relative h-[520px]">
+        <!-- Glow blobs -->
+        <div class="absolute -top-16 -right-16 w-72 h-72 rounded-full blur-[80px]" style="background:rgba(232,25,44,0.12);"></div>
+        <div class="absolute -bottom-16 -left-8 w-56 h-56 rounded-full blur-[60px]" style="background:rgba(232,25,44,0.07);"></div>
+
+        <!-- Back card 2 (bottom-left) -->
+        <div class="absolute bottom-10 left-0 w-52 rounded-2xl overflow-hidden shadow-2xl float-3 -rotate-6 opacity-55"
+             style="border: 1px solid rgba(255,255,255,0.06);">
+          <!-- SWAP: replace div with <img src="..." alt="Hot-Dog" class="w-full h-full object-cover"> -->
+          <div class="h-36 flex items-center justify-center"
+               style="background: linear-gradient(135deg, #1a0820 0%, #2d0d30 50%, #1a0820 100%);">
+            <span class="text-5xl">🌭</span>
+          </div>
+          <div class="bg-card p-3">
+            <div class="text-white text-sm font-semibold">Hot-Dog</div>
+          </div>
+        </div>
+
+        <!-- Back card 1 (top-right) -->
+        <div class="absolute top-6 right-0 w-56 rounded-2xl overflow-hidden shadow-2xl float-2 rotate-5 opacity-65"
+             style="border: 1px solid rgba(255,255,255,0.06);">
+          <div class="h-40 relative overflow-hidden"
+               style="background: linear-gradient(135deg, #3d1808 0%, #5a2208 50%, #3d1808 100%);">
+            <img src="images/alitas.png" alt="Alitas"
+                 class="absolute inset-0 w-full h-full object-cover"
+                 onerror="this.remove()">
+          </div>
+          <div class="bg-card p-3">
+            <div class="text-white text-sm font-semibold">Alitas BBQ</div>
+          </div>
+        </div>
+
+        <!-- Main card (center-foreground) -->
+        <div class="absolute inset-x-8 top-[14%] z-10 rounded-2xl overflow-hidden float-1"
+             style="box-shadow: 0 32px 64px rgba(0,0,0,0.7), 0 0 0 1px rgba(232,25,44,0.22), 0 0 40px rgba(232,25,44,0.08);">
+          <div class="h-56 relative overflow-hidden"
+               style="background: linear-gradient(135deg, #3d1a08 0%, #6b2810 40%, #3d0d08 100%);">
+            <img src="images/torta.png" alt="Tortas de Pierna"
+                 class="absolute inset-0 w-full h-full object-cover"
+                 onerror="this.remove()">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10"></div>
+            <div class="absolute bottom-3 left-3 z-20">
+              <span class="tag text-[9px]">⭐ Más pedido</span>
+            </div>
+          </div>
+          <div class="bg-card p-4">
+            <div class="text-white font-semibold text-lg">Tortas de Pierna</div>
+            <div class="text-gray-500 text-xs mt-1">Estilo Juan · pierna, frijoles, crema y más</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 opacity-30 pointer-events-none">
+    <span class="text-[9px] text-gray-500 uppercase tracking-[0.22em]">Scroll</span>
+    <div class="w-px h-10 bg-gradient-to-b from-red to-transparent"></div>
+  </div>
+</section>
+
+<hr class="hr-red" />
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗ -->
+<!-- ║  MENU                                                        ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<section id="menu" class="py-20 bg-dark-2">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <!-- Heading -->
+    <div class="text-center mb-14 reveal">
+      <div class="tag mb-3">Lo que más se pide</div>
+      <div class="font-script text-4xl mb-1" style="color:#E8192C; opacity:0.75; line-height:1;">Cue Cue</div>
+      <h2 class="section-heading text-white" style="font-size: clamp(2.6rem, 6vw, 4.8rem);">NUESTRO MENÚ</h2>
+      <p class="text-gray-500 text-sm mt-3 max-w-sm mx-auto leading-relaxed">
+        Cada platillo preparado con sabor, sazón y las ganas de dejarte satisfecho.
+      </p>
+    </div>
+
+    <!-- Cards grid -->
+    <!-- SWAP: Replace emoji divs with <img src="..." alt="..." class="w-full h-full object-cover"> -->
+    <!-- SWAP: Replace hardcoded prices/names with menuData.map() in React -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <!-- ── CARD: Tortas de Pierna ── -->
+      <!-- IMAGE: drop images/torta.png from your Instagram to activate -->
+      <div class="menu-card reveal reveal-d1">
+        <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#3d1808,#6b2810,#3d0808);">
+          <img src="images/torta.png" alt="Tortas de Pierna"
+               class="absolute inset-0 w-full h-full object-cover z-10"
+               onerror="this.remove()">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
+          <div class="absolute top-3 right-3 z-30"><span class="tag text-[9px]">⭐ Popular</span></div>
+        </div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold">Tortas de Pierna</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">Estilo Juan · pierna, frijoles, lechuga, jitomate y crema</p>
+          <div class="flex items-center justify-end mt-4">
+            <a href="#" target="_blank" rel="noopener"
+               data-wa-msg="Hola!%20Quiero%20ordenar%20una%20*Torta%20de%20Pierna*%20%F0%9F%AB%93%20%C2%BFEst%C3%A1n%20disponibles%3F"
+               class="text-[11px] font-semibold border border-red/40 text-red px-3 py-1.5 rounded hover:bg-red hover:text-white transition-all">
+              Pedir 💬
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CARD: Gorditas ── -->
+      <!-- IMAGE: drop images/gorditas.png from your Instagram to activate -->
+      <div class="menu-card reveal reveal-d2">
+        <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#2d1f08,#4a3410,#2d1a08);">
+          <img src="images/gorditas.png" alt="Gorditas"
+               class="absolute inset-0 w-full h-full object-cover z-10"
+               onerror="this.remove()">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
+          <div class="absolute top-3 right-3 z-30"><span class="tag text-[9px]">🆕 Nuevo</span></div>
+        </div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold">Gorditas</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">Res y pollo · masa de maíz rellena, doraditas y recién hechas</p>
+          <div class="flex items-center justify-end mt-4">
+            <a href="#" target="_blank" rel="noopener"
+               data-wa-msg="Hola!%20Quiero%20ordenar%20unas%20*Gorditas*%20%F0%9F%AB%94%20%C2%BFEst%C3%A1n%20disponibles%3F"
+               class="text-[11px] font-semibold border border-red/40 text-red px-3 py-1.5 rounded hover:bg-red hover:text-white transition-all">
+              Pedir 💬
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CARD: Tostadas ── -->
+      <!-- IMAGE: drop images/tostadas.png from your Instagram to activate -->
+      <div class="menu-card reveal reveal-d3">
+        <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#1a2808,#2d4210,#1a2808);">
+          <img src="images/tostadas.png" alt="Tostadas"
+               class="absolute inset-0 w-full h-full object-cover z-10"
+               onerror="this.remove()">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
+          <div class="absolute top-3 right-3 z-30"><span class="tag text-[9px]">🌶 Spicy</span></div>
+        </div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold">Tostadas</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">Res y pollo · crujientes con frijoles, crema, lechuga y salsa</p>
+          <div class="flex items-center justify-end mt-4">
+            <a href="#" target="_blank" rel="noopener"
+               data-wa-msg="Hola!%20Quiero%20ordenar%20unas%20*Tostadas*%20%F0%9F%A5%99%20%C2%BFEst%C3%A1n%20disponibles%3F"
+               class="text-[11px] font-semibold border border-red/40 text-red px-3 py-1.5 rounded hover:bg-red hover:text-white transition-all">
+              Pedir 💬
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CARD: Hot-Dog ── -->
+      <!-- IMAGE: drop images/hotdog.png from your Instagram to activate -->
+      <div class="menu-card reveal reveal-d4">
+        <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#1a0820,#2d1030,#1a0820);">
+          <img src="images/hotdog.png" alt="Hot-Dog"
+               class="absolute inset-0 w-full h-full object-cover z-10"
+               onerror="this.remove()">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
+        </div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold">Hot-Dog</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">Especiales y con camarón · cargados con salsas y aderezos</p>
+          <div class="flex items-center justify-end mt-4">
+            <a href="#" target="_blank" rel="noopener"
+               data-wa-msg="Hola!%20Quiero%20ordenar%20un%20*Hot-Dog*%20%F0%9F%8C%AD%20%C2%BFEst%C3%A1n%20disponibles%3F"
+               class="text-[11px] font-semibold border border-red/40 text-red px-3 py-1.5 rounded hover:bg-red hover:text-white transition-all">
+              Pedir 💬
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CARD: Salchipapas ── -->
+      <!-- IMAGE: drop images/salchipapas.png from your Instagram to activate -->
+      <div class="menu-card reveal reveal-d1">
+        <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#2d2808,#473e10,#2d2808);">
+          <img src="images/salchipapas.png" alt="Salchipapas"
+               class="absolute inset-0 w-full h-full object-cover z-10"
+               onerror="this.remove()">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
+          <div class="absolute top-3 right-3 z-30"><span class="tag text-[9px]">🔥 Must try</span></div>
+        </div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold">Salchipapas</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">Normales y con camarón · papas + salchicha, queso y salsas</p>
+          <div class="flex items-center justify-end mt-4">
+            <a href="#" target="_blank" rel="noopener"
+               data-wa-msg="Hola!%20Quiero%20ordenar%20unas%20*Salchipapas*%20%F0%9F%8D%9F%20%C2%BFEst%C3%A1n%20disponibles%3F"
+               class="text-[11px] font-semibold border border-red/40 text-red px-3 py-1.5 rounded hover:bg-red hover:text-white transition-all">
+              Pedir 💬
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CARD: Salchiboneless ── -->
+      <!-- IMAGE: drop images/salchiboneless.png from your Instagram to activate -->
+      <div class="menu-card reveal reveal-d2">
+        <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#2d0808,#4a1010,#2d0808);">
+          <img src="images/salchiboneless.png" alt="Salchiboneless"
+               class="absolute inset-0 w-full h-full object-cover z-10"
+               onerror="this.remove()">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
+        </div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold">Salchiboneless</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">BBQ · BBQ Hot · Búfalo — bañados en salsa de la casa</p>
+          <div class="flex items-center justify-end mt-4">
+            <a href="#" target="_blank" rel="noopener"
+               data-wa-msg="Hola!%20Quiero%20ordenar%20unos%20*Salchiboneless*%20%F0%9F%8D%96%20%C2%BFEst%C3%A1n%20disponibles%3F"
+               class="text-[11px] font-semibold border border-red/40 text-red px-3 py-1.5 rounded hover:bg-red hover:text-white transition-all">
+              Pedir 💬
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CARD: Alitas ── -->
+      <!-- IMAGE: drop images/alitas.png from your Instagram to activate -->
+      <div class="menu-card reveal reveal-d3">
+        <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#3d1808,#5a2208,#3d1808);">
+          <img src="images/alitas.png" alt="Alitas"
+               class="absolute inset-0 w-full h-full object-cover z-10"
+               onerror="this.remove()">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
+          <div class="absolute top-3 right-3 z-30"><span class="tag text-[9px]">⭐ Popular</span></div>
+        </div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold">Alitas</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">BBQ · BBQ Hot · Búfalo — 12 piezas bañadas en salsa propia</p>
+          <div class="flex items-center justify-end mt-4">
+            <a href="#" target="_blank" rel="noopener"
+               data-wa-msg="Hola!%20Quiero%20ordenar%20unas%20*Alitas*%20%F0%9F%8D%97%20%C2%BFEst%C3%A1n%20disponibles%3F"
+               class="text-[11px] font-semibold border border-red/40 text-red px-3 py-1.5 rounded hover:bg-red hover:text-white transition-all">
+              Pedir 💬
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CARD: Boneless ── -->
+      <!-- IMAGE: drop images/boneless.jpg from your Instagram to activate -->
+      <div class="menu-card reveal reveal-d4">
+        <div class="h-44 relative overflow-hidden" style="background:linear-gradient(135deg,#1a0828,#2d1040,#1a0828);">
+          <img src="images/boneless.jpg" alt="Boneless"
+               class="absolute inset-0 w-full h-full object-cover z-10"
+               onerror="this.remove()">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-20"></div>
+          <div class="absolute top-3 right-3 z-30"><span class="tag text-[9px]">🔥 Hot</span></div>
+        </div>
+        <div class="p-4">
+          <h3 class="text-white font-semibold">Boneless</h3>
+          <p class="text-gray-500 text-xs mt-1 leading-relaxed">Trozos crujientes de pollo con tu salsa favorita</p>
+          <div class="flex items-center justify-end mt-4">
+            <a href="#" target="_blank" rel="noopener"
+               data-wa-msg="Hola!%20Quiero%20ordenar%20unos%20*Boneless*%20%F0%9F%A5%A9%20%C2%BFEst%C3%A1n%20disponibles%3F"
+               class="text-[11px] font-semibold border border-red/40 text-red px-3 py-1.5 rounded hover:bg-red hover:text-white transition-all">
+              Pedir 💬
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Full menu CTA -->
+    <div class="text-center mt-12 reveal">
+      <a href="https://wa.me/526731147816?text=Hola!%20%C2%BFMe%20pueden%20pasar%20el%20men%C3%BA%20completo%3F"
+         target="_blank" class="btn-ghost inline-flex items-center gap-2">
+        Ver menú completo
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<hr class="hr-red" />
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗ -->
+<!-- ║  SPECIALS / PROMOS                                           ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<section id="especiales" class="py-20 bg-[#090909]">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <div class="tag mb-3">Solo por tiempo limitado</div>
+      <div class="font-script text-4xl mb-1" style="color:#E8192C; opacity:0.75; line-height:1;">Antojitos</div>
+      <h2 class="section-heading text-white" style="font-size: clamp(2.6rem, 6vw, 4.8rem);">ESPECIALES</h2>
+      <p class="text-gray-500 text-sm mt-3">No te quedes sin aprovechar las promos de la semana.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+
+      <!-- PROMO 1: Domingo Special -->
+      <div class="promo-card reveal reveal-d1 p-7"
+           style="background: linear-gradient(145deg, #1a0508 0%, #2d0810 60%, #1a0508 100%); border: 1px solid rgba(232,25,44,0.22);">
+        <div class="relative z-10">
+          <div class="font-script text-white text-2xl leading-none mb-1" style="opacity:0.6;">Antojitos Cue Cue</div>
+          <div class="font-display text-red text-[3rem] tracking-[0.1em] leading-none">DOMINGO</div>
+          <div class="font-display text-white text-[4.5rem] tracking-[0.08em] leading-none">SPECIAL</div>
+          <div class="my-4" style="height:2px; background: linear-gradient(90deg, #E8192C 60%, transparent);"></div>
+          <ul class="text-gray-400 text-sm leading-relaxed space-y-2 mt-1">
+            <li>🌭 Compra <strong class="text-white">2 tortas especiales</strong> y llévate un hot-dog gratis</li>
+            <li>🍟 Compra <strong class="text-white">3 hot-dogs especiales</strong> y llévate unas salchipapas gratis</li>
+          </ul>
+          <div class="mt-4 text-[10px] text-gray-600 uppercase tracking-widest">Válido solo domingos</div>
+        </div>
+        <span class="absolute -right-2 -bottom-2 text-[7rem] opacity-[0.15] select-none pointer-events-none" aria-hidden="true">🍗</span>
+      </div>
+
+      <!-- PROMO 2: Sábado 3x2 Hot-Dog -->
+      <div class="promo-card reveal reveal-d2 p-7"
+           style="background: linear-gradient(145deg, #080d1a 0%, #0f1630 60%, #080d1a 100%); border: 1px solid rgba(232,25,44,0.22);">
+        <div class="relative z-10">
+          <div class="font-script text-white text-2xl leading-none mb-1" style="opacity:0.6;">Antojitos Cue Cue</div>
+          <div class="tag mb-3">Sábados únicamente</div>
+          <div class="font-display text-white leading-none" style="font-size:clamp(3rem,7vw,3.8rem); letter-spacing:0.06em;">
+            3<span class="text-red">×</span>2
+          </div>
+          <div class="font-display text-white text-[1.8rem] tracking-wider leading-tight">EN HOT-DOG</div>
+          <div class="my-4" style="height:2px; background: linear-gradient(90deg, #E8192C 60%, transparent);"></div>
+          <p class="text-gray-400 text-sm leading-relaxed">Normales y especiales. Llevas 3 hot-dogs, pagas 2. La noche del sábado sabe diferente.</p>
+          <div class="mt-3 text-[10px] text-gray-600 uppercase tracking-widest">No aplica con otras promos</div>
+        </div>
+        <span class="absolute -right-2 -bottom-2 text-[7rem] opacity-[0.15] select-none pointer-events-none" aria-hidden="true">🌭</span>
+      </div>
+
+      <!-- PROMO 3: Combo Salchipapas+ -->
+      <div class="promo-card reveal reveal-d3 p-7"
+           style="background: linear-gradient(145deg, #0a1208 0%, #151f0a 60%, #0a1208 100%); border: 1px solid rgba(232,25,44,0.22);">
+        <div class="relative z-10">
+          <div class="font-script text-white text-2xl leading-none mb-1" style="opacity:0.6;">Antojitos Cue Cue</div>
+          <div class="font-display text-red text-[1.6rem] tracking-[0.1em] leading-none">COMBO</div>
+          <div class="font-display text-white leading-none mt-1" style="font-size: clamp(2.4rem,5.5vw,3.2rem); letter-spacing:0.06em;">SALCHI<br/>PAPAS+</div>
+          <div class="my-4" style="height:2px; background: linear-gradient(90deg, #E8192C 60%, transparent);"></div>
+          <p class="text-gray-400 text-sm leading-relaxed">Salchipapas grandes + boneless (6 pzas) + refresco. Lunes a viernes.</p>
+          <div class="mt-4 text-[10px] text-gray-600 uppercase tracking-widest">Lunes a viernes</div>
+        </div>
+        <span class="absolute -right-2 -bottom-2 text-[7rem] opacity-[0.15] select-none pointer-events-none" aria-hidden="true">🍟</span>
+      </div>
+
+    </div>
+
+    <!-- CTA strip -->
+    <div class="reveal mt-6 rounded-2xl px-7 py-6 flex flex-col sm:flex-row items-center justify-between gap-4"
+         style="background: linear-gradient(135deg, #1a0508 0%, #2d0810 100%); border: 1px solid rgba(232,25,44,0.28);">
+      <div>
+        <div class="font-display text-white text-2xl tracking-wider">¿QUIERES UNA PROMO PERSONALIZADA?</div>
+        <p class="text-gray-500 text-sm mt-1">Mándanos un mensaje y te armamos algo.</p>
+      </div>
+      <a href="https://wa.me/526731147816" target="_blank" class="btn-red whitespace-nowrap flex-shrink-0">
+        Contáctanos 🔥
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<hr class="hr-red" />
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗ -->
+<!-- ║  GALLERY                                                     ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<section id="galeria" class="py-20 bg-dark-2">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <div class="tag mb-3">@cuecuecenaduria</div>
+      <div class="font-script text-4xl mb-1" style="color:#E8192C; opacity:0.75; line-height:1;">síguenos</div>
+      <h2 class="section-heading text-white" style="font-size: clamp(2.6rem, 6vw, 4.8rem);">NUESTRA FEED</h2>
+      <p class="text-gray-500 text-sm mt-3">Síguenos en Instagram y sé el primero en ver las fotos del día.</p>
+    </div>
+
+    <!-- Instagram embeds grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal" style="align-items:start;">
+
+      <div style="display:flex; justify-content:center;">
+        <blockquote class="instagram-media" data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/DU9pq1RDgdL/?utm_source=ig_embed&amp;utm_campaign=loading"
+          data-instgrm-version="14"
+          style="background:#FFF; border:0; border-radius:12px; box-shadow:0 0 0 1px rgba(232,25,44,0.3), 0 8px 32px rgba(0,0,0,0.5); margin:0; max-width:480px; min-width:280px; padding:0; width:100%;">
+        </blockquote>
+      </div>
+
+      <div style="display:flex; justify-content:center;">
+        <blockquote class="instagram-media" data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/DU9oppXDgPr/?utm_source=ig_embed&amp;utm_campaign=loading"
+          data-instgrm-version="14"
+          style="background:#FFF; border:0; border-radius:12px; box-shadow:0 0 0 1px rgba(232,25,44,0.3), 0 8px 32px rgba(0,0,0,0.5); margin:0; max-width:480px; min-width:280px; padding:0; width:100%;">
+        </blockquote>
+      </div>
+
+      <div style="display:flex; justify-content:center;">
+        <blockquote class="instagram-media" data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/DU9qaVkjvux/?utm_source=ig_embed&amp;utm_campaign=loading"
+          data-instgrm-version="14"
+          style="background:#FFF; border:0; border-radius:12px; box-shadow:0 0 0 1px rgba(232,25,44,0.3), 0 8px 32px rgba(0,0,0,0.5); margin:0; max-width:480px; min-width:280px; padding:0; width:100%;">
+        </blockquote>
+      </div>
+
+      <div style="display:flex; justify-content:center;">
+        <blockquote class="instagram-media" data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/DU9qXdCjmX1/?utm_source=ig_embed&amp;utm_campaign=loading"
+          data-instgrm-version="14"
+          style="background:#FFF; border:0; border-radius:12px; box-shadow:0 0 0 1px rgba(232,25,44,0.3), 0 8px 32px rgba(0,0,0,0.5); margin:0; max-width:480px; min-width:280px; padding:0; width:100%;">
+        </blockquote>
+      </div>
+
+    </div>
+
+    <!-- Instagram embed script (loads once) -->
+    <script async src="//www.instagram.com/embed.js"></script>
+
+    <!-- Instagram CTA -->
+    <div class="text-center mt-10 reveal">
+      <a href="https://instagram.com/cuecuecenaduria" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-3 px-8 py-3 rounded-full font-semibold text-white text-sm hover:opacity-90 hover:scale-105 transition-all duration-300"
+         style="background: linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045);">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Síguenos en Instagram
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<hr class="hr-red" />
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗ -->
+<!-- ║  ABOUT / BRAND STORY                                         ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<section id="nosotros" class="py-20 bg-[#090909]">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- Text side -->
+      <div class="reveal">
+        <div class="tag mb-3">Nuestra historia</div>
+        <div class="font-script text-4xl mb-1" style="color:#E8192C; opacity:0.75; line-height:1;">desde el barrio</div>
+        <h2 class="section-heading text-white mb-6" style="font-size: clamp(2.2rem, 5.5vw, 3.8rem);">
+          MÁS QUE ANTOJITOS,<br/><span style="color:#E8192C;">ES CULTURA</span>
+        </h2>
+        <p class="text-gray-400 leading-relaxed mb-4">
+          <strong class="text-white">Cue Cue Cenaduría</strong> nació de una pasión simple: darle a la gente
+          el sabor que busca cuando la noche cae y el antojo llega fuerte. Somos un rincón auténtico donde
+          cada platillo es preparado con sazón, calidez y mucho amor por la cocina mexicana de barrio.
+        </p>
+        <p class="text-gray-400 leading-relaxed mb-8">
+          Desde nuestras gorditas doradas hasta nuestras alitas bañadas en salsa propia, cada bocado es una
+          experiencia. Venimos a quedarnos — y a hacerte volver una y otra vez.
+        </p>
+
+        <!-- Stat row -->
+        <div class="flex gap-8">
+          <div class="border-l-2 pl-4" style="border-color:#E8192C;">
+            <div class="font-display text-white text-[2.2rem] leading-none tracking-wider">2022</div>
+            <div class="text-gray-600 text-[10px] uppercase tracking-widest mt-1">Fundados</div>
+          </div>
+          <div class="border-l-2 pl-4" style="border-color:#E8192C;">
+            <div class="font-display text-white text-[2.2rem] leading-none tracking-wider">1000+</div>
+            <div class="text-gray-600 text-[10px] uppercase tracking-widest mt-1">Clientes felices</div>
+          </div>
+          <div class="border-l-2 pl-4" style="border-color:#E8192C;">
+            <div class="font-display text-white text-[2.2rem] leading-none tracking-wider">5★</div>
+            <div class="text-gray-600 text-[10px] uppercase tracking-widest mt-1">Calificación</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual side -->
+      <div class="reveal reveal-d2 flex flex-col gap-4">
+        <!-- Quote card -->
+        <div class="rounded-2xl p-7 relative overflow-hidden"
+             style="background: linear-gradient(145deg,#1a0508,#2d0810); border:1px solid rgba(232,25,44,0.18);">
+          <div class="font-display text-red opacity-30 leading-none select-none" style="font-size:5rem;">"</div>
+          <p class="text-white text-xl font-medium leading-snug -mt-2 italic">
+            El antojo empieza aquí y el sabor te hace volver.
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg" style="background:rgba(232,25,44,0.15);">👨‍🍳</div>
+            <div>
+              <div class="text-white text-sm font-semibold">El equipo Cue Cue</div>
+              <div class="text-gray-600 text-xs">Blvd. Independencia 1</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature chips 2×2 -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="chip"><span class="text-2xl">🌶️</span><div><div class="text-white text-sm font-semibold">Salsas propias</div><div class="text-gray-600 text-xs">Receta de la casa</div></div></div>
+          <div class="chip"><span class="text-2xl">🔥</span><div><div class="text-white text-sm font-semibold">Siempre frescos</div><div class="text-gray-600 text-xs">Al momento</div></div></div>
+          <div class="chip"><span class="text-2xl">🛵</span><div><div class="text-white text-sm font-semibold">Para llevar</div><div class="text-gray-600 text-xs">O comer aquí</div></div></div>
+          <div class="chip"><span class="text-2xl">🌙</span><div><div class="text-white text-sm font-semibold">Jue – Lun</div><div class="text-gray-600 text-xs">Hasta la 1:00 AM</div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="hr-red" />
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗ -->
+<!-- ║  CONTACT / LOCATION                                          ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<section id="contacto" class="py-20 bg-dark-2">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <div class="tag mb-4">Estamos esperándote</div>
+      <h2 class="section-heading text-white" style="font-size: clamp(2.6rem, 6vw, 4.8rem);">ENCUÉNTRANOS</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+
+      <!-- Location -->
+      <div class="reveal reveal-d1 bg-card rounded-2xl overflow-hidden" style="border:1px solid rgba(255,255,255,0.05);">
+        <!-- Embedded map -->
+        <div class="w-full" style="height:180px;">
+          <iframe
+            src="https://maps.google.com/maps?q=25.4823829,-107.9205813&z=19&output=embed"
+            width="100%" height="100%" style="border:0; filter:invert(90%) hue-rotate(180deg) saturate(0.8);"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Cue Cue Cenaduría"></iframe>
+        </div>
+        <div class="p-6">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:rgba(232,25,44,0.12);">
+            <svg class="w-5 h-5" style="color:#E8192C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="text-white font-semibold text-base mb-2">Ubicación</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Boulevard Independencia 1<br/>Guasave, Sinaloa, México</p>
+          <a href="https://www.google.com/maps/place/Cue+Cue+Cenaduria/@25.4823515,-107.9208349,21z/data=!4m6!3m5!1s0x86bc7b0c5c3d32e5:0x1bc9290f33e096e6!8m2!3d25.4823829!4d-107.9205813!16s%2Fg%2F11nc20mgcj?hl=en&entry=ttu&g_ep=EgoyMDI2MDQwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-1 text-sm mt-3 transition-colors" style="color:#E8192C;">
+            Ver en Google Maps
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hours -->
+      <div class="reveal reveal-d2 bg-card rounded-2xl p-6" style="border:1px solid rgba(255,255,255,0.05);">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:rgba(232,25,44,0.12);">
+          <svg class="w-5 h-5" style="color:#E8192C;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="text-white font-semibold text-base mb-3">Horarios</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-gray-500">Martes – Miércoles</span><span class="text-gray-600 italic">Cerrado</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Jueves – Lunes</span><span class="font-semibold" style="color:#E8192C;">6:00 PM – 1:00 AM</span></div>
+        </div>
+        <div class="mt-3 text-[10px] text-gray-600 uppercase tracking-wider">Abierto jue · vie · sáb · dom · lun</div>
+      </div>
+
+      <!-- Order via WhatsApp -->
+      <div class="reveal reveal-d3 rounded-2xl p-6 flex flex-col"
+           style="background:linear-gradient(145deg,#1a0508,#2d0810); border:1px solid rgba(37,211,102,0.25);">
+        <!-- WhatsApp icon -->
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:rgba(37,211,102,0.15);">
+          <svg class="w-6 h-6" fill="#25D366" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.524 3.66 1.438 5.168L2 22l4.979-1.417A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        </div>
+        <h3 class="text-white font-semibold text-base mb-1">Ordena por WhatsApp</h3>
+        <p class="text-gray-500 text-xs leading-relaxed mb-4">Todos los pedidos se hacen directo por WhatsApp. Rápido, fácil y sin complicaciones.</p>
+        <!-- Quick-order links -->
+        <div class="space-y-2 mb-4">
+          <a href="#" data-wa-msg="Hola!%20Quiero%20ordenar%20unas%20*Alitas*%20%F0%9F%8D%97%20%C2%BFEst%C3%A1n%20disponibles%3F"
+             class="flex items-center justify-between bg-black/30 rounded-lg px-3 py-2 hover:bg-black/50 transition-colors group">
+            <span class="text-white text-xs font-medium">🍗 Alitas</span>
+            <span class="text-[#25D366] text-[10px] font-semibold group-hover:underline">Pedir →</span>
+          </a>
+          <a href="#" data-wa-msg="Hola!%20Quiero%20ordenar%20unas%20*Salchipapas*%20%F0%9F%8D%9F%20%C2%BFEst%C3%A1n%20disponibles%3F"
+             class="flex items-center justify-between bg-black/30 rounded-lg px-3 py-2 hover:bg-black/50 transition-colors group">
+            <span class="text-white text-xs font-medium">🍟 Salchipapas</span>
+            <span class="text-[#25D366] text-[10px] font-semibold group-hover:underline">Pedir →</span>
+          </a>
+          <a href="#" data-wa-msg="Hola!%20Quiero%20ordenar%20una%20*Torta%20de%20Pierna*%20%F0%9F%AB%93%20%C2%BFEst%C3%A1n%20disponibles%3F"
+             class="flex items-center justify-between bg-black/30 rounded-lg px-3 py-2 hover:bg-black/50 transition-colors group">
+            <span class="text-white text-xs font-medium">🫓 Torta de Pierna</span>
+            <span class="text-[#25D366] text-[10px] font-semibold group-hover:underline">Pedir →</span>
+          </a>
+        </div>
+        <a href="#" target="_blank" rel="noopener"
+           data-wa-msg="Hola!%20%F0%9F%91%8B%20Quiero%20hacer%20un%20pedido%20en%20Cue%20Cue%20Cenaduría.%20%C2%BFMe%20pueden%20decir%20qu%C3%A9%20tienen%20disponible%3F%20%F0%9F%8C%AE"
+           class="mt-auto flex items-center justify-center gap-2 rounded-xl py-3 font-semibold text-sm text-white transition-all hover:opacity-90 hover:scale-[1.02]"
+           style="background:#25D366;">
+          <svg class="w-5 h-5" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.524 3.66 1.438 5.168L2 22l4.979-1.417A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          Abrir WhatsApp y Ordenar
+        </a>
+        <a href="https://instagram.com/cuecuecenaduria" target="_blank" rel="noopener"
+           class="mt-2 text-center text-gray-600 text-[11px] hover:text-[#fd1d1d] transition-colors">
+          📸 @cuecuecenaduria en Instagram
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗ -->
+<!-- ║  FOOTER                                                      ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<footer class="bg-[#060606] pt-12 pb-8" style="border-top:1px solid rgba(255,255,255,0.04);">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-red rounded-full flex items-center justify-center">
+          <span class="font-display text-white text-sm tracking-wider">CC</span>
+        </div>
+        <div>
+          <div class="font-display text-white text-xl tracking-[0.14em] leading-none">CUE CUE CENADURÍA</div>
+          <div class="text-gray-600 text-[10px] tracking-[0.18em] mt-0.5">El antojo empieza aquí</div>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-gray-600 uppercase tracking-widest">
+        <a href="#menu"       class="hover:text-white transition-colors">Menú</a>
+        <a href="#especiales" class="hover:text-white transition-colors">Especiales</a>
+        <a href="#nosotros"   class="hover:text-white transition-colors">Nosotros</a>
+        <a href="#contacto"   class="hover:text-white transition-colors">Contacto</a>
+      </div>
+
+      <!-- Socials -->
+      <div class="flex items-center gap-3">
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram"
+           class="w-9 h-9 bg-card rounded-full flex items-center justify-center text-gray-500 hover:text-white transition-all"
+           style="border:1px solid rgba(255,255,255,0.06);"
+           onmouseenter="this.style.background='#E8192C'; this.style.borderColor='#E8192C';"
+           onmouseleave="this.style.background=''; this.style.borderColor='rgba(255,255,255,0.06)';">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/526731147816" target="_blank" aria-label="WhatsApp"
+           class="w-9 h-9 bg-card rounded-full flex items-center justify-center text-gray-500 hover:text-white transition-all"
+           style="border:1px solid rgba(255,255,255,0.06);"
+           onmouseenter="this.style.background='#25D366'; this.style.borderColor='#25D366';"
+           onmouseleave="this.style.background=''; this.style.borderColor='rgba(255,255,255,0.06)';">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.524 3.66 1.438 5.168L2 22l4.979-1.417A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <hr class="hr-red mb-6" />
+
+    <p class="text-center text-gray-700 text-xs tracking-wider">
+      © 2024 Cue Cue Cenaduría &nbsp;·&nbsp; Boulevard Independencia 1 &nbsp;·&nbsp; Hecho con 🌶️ en México
+    </p>
+  </div>
+</footer>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗ -->
+<!-- ║  JAVASCRIPT                                                  ║ -->
+<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+<script>
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║  ⚠️  UPDATE YOUR WHATSAPP NUMBER HERE (country code + number) ║
+  // ║  Example Mexico: 5215512345678  (52 + 1 + 10-digit number)  ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  const WA = '526731147816'; // Cue Cue Cenaduría — 673 114 7816
+
+  // Auto-inject WA number into every link that has data-wa-msg
+  document.querySelectorAll('[data-wa-msg]').forEach(el => {
+    el.href = `https://wa.me/${WA}?text=${el.dataset.waMsg}`;
+  });
+  // Also patch plain wa.me hrefs that still use the placeholder
+  document.querySelectorAll('a[href*="526731147816"]').forEach(el => {
+    el.href = el.href.replace('526731147816', WA);
+  });
+
+  // ── Sticky nav ─────────────────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  // ── Mobile menu ─────────────────────────────────────────────────
+  const ham        = document.getElementById('ham');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeMob   = document.getElementById('close-mob');
+  const overlay    = document.getElementById('mob-overlay');
+  const h1 = document.getElementById('h1');
+  const h2 = document.getElementById('h2');
+  const h3 = document.getElementById('h3');
+
+  function openNav() {
+    mobileMenu.classList.add('open');
+    overlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    h1.style.transform = 'rotate(45deg) translate(5px,5px)';
+    h2.style.opacity   = '0';
+    h3.style.transform = 'rotate(-45deg) translate(4px,-5px)';
+    h3.style.width     = '24px';
+  }
+  function closeNav() {
+    mobileMenu.classList.remove('open');
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+    h1.style.transform = '';
+    h2.style.opacity   = '1';
+    h3.style.transform = '';
+    h3.style.width     = '16px';
+  }
+
+  ham.addEventListener('click', openNav);
+  closeMob.addEventListener('click', closeNav);
+  overlay.addEventListener('click', closeNav);
+  document.querySelectorAll('.mob-link').forEach(el => el.addEventListener('click', closeNav));
+
+  // ── Scroll reveal ───────────────────────────────────────────────
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' })
+  .observe.bind(null); // initialized below
+
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // ── Active nav highlighting ──────────────────────────────────────
+  const navLinks = document.querySelectorAll('.nav-link');
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { threshold: 0.45 })
+  .observe; // initialized below
+
+  const ao = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('section[id]').forEach(s => ao.observe(s));
+
+  // ── Smooth scroll ────────────────────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const t = document.querySelector(this.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+
+</body>
+</html>
