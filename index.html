@@ -348,6 +348,154 @@
 
     /* ── Smooth font rendering on mobile ── */
     body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* ═══════════════════════════════════════════════════════════
+       PREMIUM INTERACTIONS & VISUAL POLISH
+    ═══════════════════════════════════════════════════════ */
+
+    /* ── Custom cursor (desktop) ── */
+    #cursor-dot {
+      position:fixed; width:8px; height:8px; background:#E8192C;
+      border-radius:50%; pointer-events:none; z-index:99999;
+      left:-20px; top:-20px;
+      will-change:left,top;
+    }
+    #cursor-ring {
+      position:fixed; width:34px; height:34px;
+      border:1.5px solid rgba(232,25,44,.5); border-radius:50%;
+      pointer-events:none; z-index:99998;
+      left:-40px; top:-40px;
+      transition: width .35s cubic-bezier(.25,.46,.45,.94),
+                  height .35s cubic-bezier(.25,.46,.45,.94),
+                  border-color .3s;
+      will-change:left,top;
+    }
+    #cursor-dot.grow  { width:14px; height:14px; background:#ff3347; }
+    #cursor-ring.grow { width:54px; height:54px; border-color:rgba(232,25,44,.9); }
+
+    /* ── Scroll progress bar ── */
+    #scroll-bar {
+      position:fixed; top:0; left:0; height:2px; width:0%;
+      background:linear-gradient(90deg,#E8192C,#ff6b35,#E8192C);
+      background-size:200% auto;
+      z-index:99997;
+      box-shadow:0 0 10px rgba(232,25,44,.8), 0 0 20px rgba(232,25,44,.4);
+      transition:width .12s linear;
+    }
+
+    /* ── Food photo cinematic enhancement ── */
+    .menu-card img {
+      filter: saturate(1.25) contrast(1.08) brightness(1.04);
+      transition: filter .55s ease, transform .65s cubic-bezier(.25,.46,.45,.94);
+    }
+    @media (hover:hover) {
+      .menu-card:hover img {
+        filter: saturate(1.45) contrast(1.14) brightness(1.09);
+        transform: scale(1.07);
+      }
+    }
+
+    /* ── Card shine sweep on hover ── */
+    .menu-card { position:relative; overflow:hidden; }
+    .menu-card::after {
+      content:'';
+      position:absolute; top:0; left:-80%;
+      width:50%; height:100%;
+      background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.07) 50%,transparent 100%);
+      transform:skewX(-18deg);
+      pointer-events:none; z-index:20;
+      transition:left .65s ease;
+    }
+    @media (hover:hover) {
+      .menu-card:hover::after { left:130%; }
+    }
+
+    /* ── Enhanced card glow on hover ── */
+    @media (hover:hover) {
+      .menu-card:hover {
+        transform:translateY(-6px) scale(1.01);
+        box-shadow:
+          0 30px 50px rgba(0,0,0,.6),
+          0 0 0 1px rgba(232,25,44,.3),
+          0 0 50px rgba(232,25,44,.1),
+          inset 0 1px 0 rgba(255,255,255,.07);
+      }
+    }
+
+    /* ── Animated gradient on btn-red ── */
+    .btn-red {
+      background-size:200% auto;
+      background-image:linear-gradient(90deg,#c0142a 0%,#E8192C 40%,#ff3347 70%,#c0142a 100%);
+      transition:background-position .5s ease, transform .22s, box-shadow .22s;
+    }
+    @media (hover:hover) {
+      .btn-red:hover {
+        background-position:right center;
+        box-shadow:0 14px 30px rgba(232,25,44,.45);
+      }
+    }
+
+    /* ── Ripple effect ── */
+    .ripple {
+      position:absolute; border-radius:50%;
+      background:rgba(255,255,255,.22);
+      transform:scale(0);
+      animation:ripple-anim .65s linear forwards;
+      pointer-events:none;
+    }
+    @keyframes ripple-anim { to { transform:scale(5); opacity:0; } }
+    .btn-red, .btn-ghost { position:relative; overflow:hidden; }
+
+    /* ── Ambient hero orbs (enhanced) ── */
+    .hero-orb {
+      position:absolute; border-radius:50%; pointer-events:none;
+      filter:blur(80px); will-change:transform;
+    }
+    @keyframes orb-a { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(40px,-30px) scale(1.12);} }
+    @keyframes orb-b { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-30px,25px) scale(.9);} }
+    @keyframes orb-c { 0%,100%{transform:translate(0,0) scale(1);} 40%{transform:translate(20px,40px) scale(1.08);} }
+
+    /* ── Particle canvas ── */
+    #ember-canvas {
+      position:absolute; inset:0;
+      pointer-events:none; z-index:3;
+    }
+
+    /* ── Promo card depth on hover ── */
+    @media (hover:hover) {
+      .promo-card:hover {
+        transform:scale(1.03) translateY(-3px);
+        box-shadow:0 24px 60px rgba(0,0,0,.55), 0 0 50px rgba(232,25,44,.18);
+      }
+    }
+
+    /* ── Glass contact cards ── */
+    #contacto .bg-card {
+      background:rgba(26,26,26,.75) !important;
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,.07) !important;
+      transition:border-color .3s, box-shadow .3s;
+    }
+    @media (hover:hover) {
+      #contacto .bg-card:hover {
+        border-color:rgba(232,25,44,.2) !important;
+        box-shadow:0 8px 32px rgba(232,25,44,.08);
+      }
+    }
+
+    /* ── Animated underline on section-heading ── */
+    .section-heading { display:inline-block; }
+
+    /* ── Counter number animation ── */
+    .stat-counter { display:inline-block; }
+
+    /* ── Nav link active dot indicator ── */
+    .nav-link.active { color:#fff; }
+    .nav-link.active::after { width:100%; }
+
+    /* ── Mobile menu backdrop enhance ── */
+    #mob-overlay { backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
   </style>
 </head>
 
@@ -443,6 +591,9 @@
   <div class="absolute left-[8%] top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-red/20 to-transparent hidden lg:block"></div>
   <div class="absolute right-[8%] top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-red/10 to-transparent hidden lg:block"></div>
 
+  <!-- Ember particle canvas -->
+  <canvas id="ember-canvas"></canvas>
+
   <!-- Content -->
   <div class="relative z-10 max-w-6xl mx-auto px-5 pt-28 pb-20 w-full">
     <div class="grid lg:grid-cols-[1fr_480px] gap-10 lg:gap-16 items-center">
@@ -473,12 +624,12 @@
         <!-- Stats row -->
         <div class="flex gap-8 mt-12 pt-8 border-t border-white/8 hero-anim-5">
           <div>
-            <div class="font-display text-red text-[2.2rem] leading-none tracking-wider">10+</div>
+            <div class="font-display text-red text-[2.2rem] leading-none tracking-wider stat-counter" data-target="10" data-suffix="+">10+</div>
             <div class="text-gray-600 text-[10px] uppercase tracking-widest mt-1">Platillos</div>
           </div>
           <div class="w-px bg-white/8"></div>
           <div>
-            <div class="font-display text-red text-[2.2rem] leading-none tracking-wider">100%</div>
+            <div class="font-display text-red text-[2.2rem] leading-none tracking-wider stat-counter" data-target="100" data-suffix="%">100%</div>
             <div class="text-gray-600 text-[10px] uppercase tracking-widest mt-1">Sabor real</div>
           </div>
           <div class="w-px bg-white/8"></div>
@@ -1155,98 +1306,232 @@
 <!-- ║  JAVASCRIPT                                                  ║ -->
 <!-- ╚══════════════════════════════════════════════════════════════╝ -->
 <script>
-  // ╔══════════════════════════════════════════════════════════════╗
-  // ║  ⚠️  UPDATE YOUR WHATSAPP NUMBER HERE (country code + number) ║
-  // ║  Example Mexico: 5215512345678  (52 + 1 + 10-digit number)  ║
-  // ╚══════════════════════════════════════════════════════════════╝
-  const WA = '526731147816'; // Cue Cue Cenaduría — 673 114 7816
-
-  // Auto-inject WA number into every link that has data-wa-msg
+  const WA = '526731147816';
   document.querySelectorAll('[data-wa-msg]').forEach(el => {
     el.href = `https://wa.me/${WA}?text=${el.dataset.waMsg}`;
   });
-  // Also patch plain wa.me hrefs that still use the placeholder
   document.querySelectorAll('a[href*="526731147816"]').forEach(el => {
     el.href = el.href.replace('526731147816', WA);
   });
 
-  // ── Sticky nav ─────────────────────────────────────────────────
+  // ── Scroll progress bar ──────────────────────────────────────────
+  const scrollBar = document.createElement('div');
+  scrollBar.id = 'scroll-bar';
+  document.body.prepend(scrollBar);
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.documentElement.scrollHeight - innerHeight) * 100;
+    scrollBar.style.width = pct + '%';
+  }, { passive:true });
+
+  // ── Sticky nav ──────────────────────────────────────────────────
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 50);
-  }, { passive: true });
+  }, { passive:true });
 
   // ── Mobile menu ─────────────────────────────────────────────────
-  const ham        = document.getElementById('ham');
+  const ham = document.getElementById('ham');
   const mobileMenu = document.getElementById('mobile-menu');
   const closeMob   = document.getElementById('close-mob');
   const overlay    = document.getElementById('mob-overlay');
-  const h1 = document.getElementById('h1');
-  const h2 = document.getElementById('h2');
-  const h3 = document.getElementById('h3');
-
+  const h1=document.getElementById('h1'), h2=document.getElementById('h2'), h3=document.getElementById('h3');
   function openNav() {
-    mobileMenu.classList.add('open');
-    overlay.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    h1.style.transform = 'rotate(45deg) translate(5px,5px)';
-    h2.style.opacity   = '0';
-    h3.style.transform = 'rotate(-45deg) translate(4px,-5px)';
-    h3.style.width     = '24px';
+    mobileMenu.classList.add('open'); overlay.classList.remove('hidden');
+    document.body.style.overflow='hidden';
+    h1.style.transform='rotate(45deg) translate(5px,5px)'; h2.style.opacity='0';
+    h3.style.transform='rotate(-45deg) translate(4px,-5px)'; h3.style.width='24px';
   }
   function closeNav() {
-    mobileMenu.classList.remove('open');
-    overlay.classList.add('hidden');
-    document.body.style.overflow = '';
-    h1.style.transform = '';
-    h2.style.opacity   = '1';
-    h3.style.transform = '';
-    h3.style.width     = '16px';
+    mobileMenu.classList.remove('open'); overlay.classList.add('hidden');
+    document.body.style.overflow='';
+    h1.style.transform=''; h2.style.opacity='1';
+    h3.style.transform=''; h3.style.width='16px';
   }
-
   ham.addEventListener('click', openNav);
   closeMob.addEventListener('click', closeNav);
   overlay.addEventListener('click', closeNav);
   document.querySelectorAll('.mob-link').forEach(el => el.addEventListener('click', closeNav));
 
-  // ── Scroll reveal ───────────────────────────────────────────────
-  new IntersectionObserver((entries) => {
+  // ── Scroll reveal ────────────────────────────────────────────────
+  const ro = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' })
-  .observe.bind(null); // initialized below
-
-  const ro = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold:0.08, rootMargin:'0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
 
-  // ── Active nav highlighting ──────────────────────────────────────
+  // ── Active nav ──────────────────────────────────────────────────
   const navLinks = document.querySelectorAll('.nav-link');
-  new IntersectionObserver((entries) => {
+  const ao = new IntersectionObserver(entries => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
-        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-      }
+      if (e.isIntersecting)
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id));
     });
-  }, { threshold: 0.45 })
-  .observe; // initialized below
-
-  const ao = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-      }
-    });
-  }, { threshold: 0.35 });
+  }, { threshold:0.35 });
   document.querySelectorAll('section[id]').forEach(s => ao.observe(s));
 
   // ── Smooth scroll ────────────────────────────────────────────────
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', function(e) {
       const t = document.querySelector(this.getAttribute('href'));
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
     });
   });
+
+  // ── Custom cursor (desktop only) ─────────────────────────────────
+  if (window.matchMedia('(pointer:fine)').matches) {
+    const dot  = document.createElement('div'); dot.id  = 'cursor-dot';
+    const ring = document.createElement('div'); ring.id = 'cursor-ring';
+    document.body.append(dot, ring);
+    let mx=-100, my=-100, rx=-100, ry=-100;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx - 4  + 'px';
+      dot.style.top  = my - 4  + 'px';
+    });
+    (function lagRing() {
+      rx += (mx - rx) * 0.11;
+      ry += (my - ry) * 0.11;
+      ring.style.left = rx - 17 + 'px';
+      ring.style.top  = ry - 17 + 'px';
+      requestAnimationFrame(lagRing);
+    })();
+    document.querySelectorAll('a,button,.menu-card,.promo-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { dot.classList.add('grow'); ring.classList.add('grow'); });
+      el.addEventListener('mouseleave', () => { dot.classList.remove('grow'); ring.classList.remove('grow'); });
+    });
+    // Hide default cursor on desktop
+    document.body.style.cursor = 'none';
+    document.querySelectorAll('a,button').forEach(el => el.style.cursor = 'none');
+  }
+
+  // ── 3D card tilt ─────────────────────────────────────────────────
+  if (window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width  - 0.5) * 10;
+        const y = ((e.clientY - r.top)  / r.height - 0.5) * 10;
+        card.style.transform = `perspective(700px) rotateY(${x}deg) rotateX(${-y}deg) translateY(-6px) scale(1.01)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.transition = 'transform .5s cubic-bezier(.25,.46,.45,.94), box-shadow .3s';
+        setTimeout(() => card.style.transition = '', 500);
+      });
+    });
+  }
+
+  // ── Magnetic buttons ─────────────────────────────────────────────
+  if (window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.btn-red,.btn-ghost').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width  / 2) * 0.22;
+        const y = (e.clientY - r.top  - r.height / 2) * 0.22;
+        btn.style.transform = `translate(${x}px,${y - 2}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  // ── Ripple on click ──────────────────────────────────────────────
+  document.querySelectorAll('.btn-red,.btn-ghost').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const r = btn.getBoundingClientRect();
+      const rip = document.createElement('span');
+      rip.className = 'ripple';
+      const size = Math.max(r.width, r.height);
+      rip.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-r.left-size/2}px;top:${e.clientY-r.top-size/2}px`;
+      btn.appendChild(rip);
+      setTimeout(() => rip.remove(), 700);
+    });
+  });
+
+  // ── Counter animation for stats ──────────────────────────────────
+  const counters = document.querySelectorAll('.stat-counter');
+  if (counters.length) {
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = +el.dataset.target;
+        const suffix = el.dataset.suffix || '';
+        const dur = 1800;
+        const start = performance.now();
+        (function tick(now) {
+          const p = Math.min((now - start) / dur, 1);
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(ease * target) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        })(start);
+        countObs.unobserve(el);
+      });
+    }, { threshold:0.7 });
+    counters.forEach(c => countObs.observe(c));
+  }
+
+  // ── Floating ember particles ─────────────────────────────────────
+  const canvas = document.getElementById('ember-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const hero = document.getElementById('hero');
+    function resizeCanvas() {
+      canvas.width  = hero.offsetWidth;
+      canvas.height = hero.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive:true });
+
+    class Ember {
+      constructor(spread) {
+        this.reset(spread);
+      }
+      reset(spread) {
+        this.x    = Math.random() * canvas.width;
+        this.y    = spread ? Math.random() * canvas.height : canvas.height + 8;
+        this.r    = Math.random() * 1.8 + 0.4;
+        this.vy   = -(Math.random() * 1.2 + 0.4);
+        this.vx   = (Math.random() - 0.5) * 0.7;
+        this.life = 0;
+        this.max  = Math.random() * 140 + 80;
+        this.hue  = Math.random() * 25 + 5;  // 5-30 = orange-red
+      }
+      step() {
+        this.x += this.vx + Math.sin(this.life * 0.05) * 0.4;
+        this.y += this.vy;
+        this.life++;
+        if (this.life > this.max || this.y < -10) this.reset(false);
+      }
+      draw() {
+        const a = (1 - this.life / this.max) * 0.6;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.shadowBlur  = 6;
+        ctx.shadowColor = `hsl(${this.hue},95%,60%)`;
+        ctx.fillStyle   = `hsl(${this.hue},95%,65%)`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    const embers = Array.from({ length: 45 }, () => new Ember(true));
+    (function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      embers.forEach(em => { em.step(); em.draw(); });
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // ── Parallax on hero background elements ────────────────────────
+  const heroSection = document.getElementById('hero');
+  if (heroSection && window.matchMedia('(hover:hover)').matches) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const grid = heroSection.querySelector('[style*="background-image: linear-gradient"]');
+      if (grid) grid.style.transform = `translateY(${y * 0.18}px)`;
+    }, { passive:true });
+  }
 </script>
 
 </body>
