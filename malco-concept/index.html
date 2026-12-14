@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malco Services redesign concept</title>
+<meta name="claude:search" content="A concept redesign of a commercial property maintenance company's website, shown as a full one-page site. Visitors drag a before-and-after slider to pressure-wash an illustrated shopping plaza, browse services, try an instant price estimator, explore a sample client portal with AI reports and chat with a scripted assistant. Bold royal blue fields, white panels and coral accents, like a modern facilities-services landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6f2,#0b101b);--card:light-dark(#ffffff,#131a29);--ink:light-dark(#0d1424,#e9eef9);--mute:light-dark(#4b5568,#a3adc2);
+--line:light-dark(#dfe3ea,#243049);--blue:#1546d1;--blue2:#0f35a6;--deep:light-dark(#0b2a7a,#08163f);--coral:#ff5a36;--sun:#ffc53d;--soft:light-dark(#e8eefc,#16224a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.big{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;font-stretch:115%;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 18px;font-weight:850}
+h2{font-size:clamp(30px,3.8vw,46px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h3{font-size:20px;line-height:1.15;margin:0 0 6px;font-weight:750}
+p{margin:0 0 14px}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--coral);color:#fff}
+.btn.pri:hover{background:#ff7352}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+
+/* concept strip + nav */
+.concept{background:#0a0f1a;color:#c9d3ea;font-size:13px;text-align:center;padding:8px 16px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--blue) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;text-decoration:none;letter-spacing:.01em}
+.logo span{line-height:1.05}
+@media(max-width:600px){.logo small{display:none}}
+.logo small{font:500 12px Inter,sans-serif;opacity:.8;letter-spacing:0;white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+.links a:hover{background:rgba(255,255,255,.12)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px;flex:none}
+@media(max-width:860px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% 40%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lede{color:#dbe4ff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 30px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;border-top:1px solid rgba(255,255,255,.25);padding-top:18px}
+.facts div{font-size:14px;color:#dbe4ff}
+.facts b{display:block;font:850 26px/1.1 Archivo,sans-serif;font-stretch:115%;color:#fff}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* before/after */
+.ba{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,10,60,.55),0 0 0 6px rgba(255,255,255,.12);background:#8fd3ff;touch-action:pan-y}
+.ba svg{display:block;width:100%;height:auto}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;z-index:3}
+.tag{position:absolute;top:14px;z-index:2;font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:999px;pointer-events:none}
+.tag.b{left:14px;background:rgba(40,30,10,.72);color:#fff}
+.tag.a{right:14px;background:#fff;color:var(--blue)}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(10,15,30,.7);color:#fff;font-size:13px;padding:6px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.ba input:focus-visible~.knob circle{stroke:var(--sun);stroke-width:5}
+.knob{pointer-events:none}
+
+/* services */
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:default}
+.svc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(21,70,209,.5);border-color:var(--blue)}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin-bottom:8px}
+:root[data-theme=dark] .svc .ic{color:#8fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc .ic{color:#8fb0ff}}
+.svc p{color:var(--mute);font-size:15px;margin:0;flex:1}
+.svc .cad{font-size:13px;font-weight:600;color:var(--coral);margin-top:10px}
+.svc.feat{background:var(--deep);color:#fff;border-color:transparent;grid-row:span 2}
+.svc.feat p{color:#c8d4f5}
+.svc.feat .ic{background:rgba(255,255,255,.12);color:#fff}
+.svc.feat .big{font-size:40px;font-weight:900;line-height:1;margin-top:auto;padding-top:18px}
+
+/* heritage */
+.heritage{background:var(--deep);color:#fff}
+.heritage .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;align-items:end}
+.heritage .big{font-size:clamp(64px,9vw,120px);font-weight:900;line-height:.9;color:var(--sun)}
+.heritage p{color:#c8d4f5;margin:8px 0 0}
+
+/* portal */
+.portal{display:grid;grid-template-columns:220px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(10,30,90,.45)}
+.side{background:var(--soft);padding:18px;display:flex;flex-direction:column;gap:6px}
+.side .lbl{font-size:13px;color:var(--mute);margin:4px 4px 6px}
+.site{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border-radius:12px;font-weight:600;font-size:15px;min-height:44px;box-sizing:border-box}
+.site span{font:800 15px Archivo,sans-serif;color:var(--mute)}
+.site[aria-pressed=true]{background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.site[aria-pressed=true] span{color:var(--blue)}
+.site:focus-visible{outline:3px solid var(--sun)}
+.main{padding:22px;display:grid;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi small{color:var(--mute);font-size:13px}
+.kpi b{display:block;font:850 30px/1.1 Archivo,sans-serif;font-stretch:110%}
+.bar{height:8px;background:var(--soft);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .6s}
+.tix{display:grid;gap:8px}
+.tk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tk .th{width:56px;height:42px;border-radius:8px;overflow:hidden}
+.tk .w{font-size:13px;color:var(--mute)}
+.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.chip.done{background:#dff6e8;color:#11683a}.chip.sch{background:#fff1d6;color:#8a5a00}.chip.new{background:#ffe2da;color:#b32a0c}
+.ai{border-radius:14px;padding:16px;background:linear-gradient(135deg,var(--soft),transparent);border:1px solid var(--line)}
+.ai h3{display:flex;align-items:center;gap:8px;font-size:17px}
+.ai p{min-height:3.2em;margin:6px 0 12px;font-size:15px}
+.ai .btn{min-height:44px;font-size:15px;background:var(--blue);color:#fff}
+@media(max-width:760px){.portal{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto}.side .lbl{display:none}.site{flex:none}.kpis{grid-template-columns:minmax(0,1fr)}}
+
+/* estimator */
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.field{margin-bottom:18px}
+select,input[type=text],input[type=email],textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:15px;min-height:44px;user-select:none}
+.checks input{accent-color:var(--blue);width:18px;height:18px}
+.checks label:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.result{background:var(--blue);color:#fff;border:0;display:flex;flex-direction:column}
+.result .big{font-size:clamp(38px,5vw,56px);font-weight:900;line-height:1}
+.rows{display:grid;gap:10px;margin:22px 0}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
+.row .t{height:10px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .4s}
+.row b{text-align:right;font-weight:600}
+.result .note{color:#c9d6ff;margin-top:auto}
+@media(max-width:860px){.est{grid-template-columns:minmax(0,1fr)}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.step{position:relative;padding-top:56px}
+.step::before{content:"";position:absolute;top:20px;left:0;right:-16px;height:3px;background:var(--line)}
+.step:last-child::before{right:0}
+.dot{position:absolute;top:8px;left:0;width:28px;height:28px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px var(--bg)}
+.step.smart .dot{background:var(--coral)}
+.step p{color:var(--mute);font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:600;color:var(--coral);margin-bottom:6px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.step{padding:0 0 8px 48px}.step::before{top:0;bottom:0;left:13px;right:auto;width:3px;height:auto}.dot{top:2px}}
+
+/* green */
+.green{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.drop{aspect-ratio:4/3;border-radius:22px;overflow:hidden}
+@media(max-width:860px){.green{grid-template-columns:minmax(0,1fr)}}
+ul.ok{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+ul.ok li{display:flex;gap:10px;align-items:flex-start}
+ul.ok li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* contact */
+.contact{background:var(--blue);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+.contact .lede{color:#dbe4ff}
+.contact .panel{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.ok-msg{display:none;margin-top:12px;font-weight:600;color:#11683a}
+.reach{display:grid;gap:14px;margin-top:26px}
+.reach div{font-size:15px;color:#dbe4ff}.reach b{display:block;color:#fff;font-size:20px;font-family:Archivo,sans-serif}
+@media(max-width:860px){.contact .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+footer{background:#08112b;color:#aab6d6;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .logo{color:#fff}
+
+/* chat */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;background:var(--coral);color:#fff;border:0;border-radius:999px;min-height:56px;padding:0 22px 0 16px;font:600 16px Inter,sans-serif;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 14px 30px -10px rgba(255,90,54,.7)}
+.chat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:88px;z-index:41;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100dvh - 120px));background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;transition:opacity .2s,transform .2s}
+.chat[hidden]{display:flex;opacity:0;transform:scale(.92) translateY(10px);pointer-events:none;visibility:hidden}
+.chat header{background:var(--blue);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chat header b{font-family:Archivo,sans-serif;font-size:17px}
+.chat header small{display:block;opacity:.8;font-size:12px}
+.chat header button{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px;cursor:pointer;border-radius:10px}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45}
+.msg.bot{background:var(--soft);border-bottom-left-radius:4px}
+.msg.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.sugg{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto}
+.sugg button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:500 13px Inter,sans-serif;cursor:pointer;min-height:36px}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat form input{flex:1}
+.chat form button{background:var(--blue);color:#fff;border:0;border-radius:12px;min-width:56px;font-weight:600;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="concept">Concept redesign preview, not the live Malco Services site. Portal, prices, phone and property names are samples.</div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#fff"/><path d="M7 25V10l5 8 5-8 5 8 5-8v15" fill="none" stroke="#1546d1" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>MALCO<br><small>Property services · since 1984</small></span></a>
+    <div class="links">
+      <a href="#services">Services</a><a href="#portal">Client portal</a><a href="#estimate">Estimate</a><a href="#process">How we work</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn pri" href="#contact">Request a site walk</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Shopping centers that look open for business by 7am.</h1>
+      <p class="lede">Day porters, pressure washing, landscaping, paint and repairs for Southern California retail and commercial properties, run from one crew, one call and one live dashboard.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#estimate">Get an instant estimate</a>
+        <a class="btn ghost" href="#portal">See the client portal</a>
+      </div>
+      <div class="facts">
+        <div><b>1984</b>Serving properties since</div>
+        <div><b>7 trades</b>Under one contract</div>
+        <div><b>Reclaimed</b>Wash water recycled</div>
+      </div>
+    </div>
+
+    <figure class="ba" style="margin:0" aria-label="Before and after view of a shopping plaza">
+      <svg id="scene" viewBox="0 0 800 520" role="img" aria-labelledby="scT">
+        <title id="scT">A strip shopping plaza: the left side grimy with stains, litter and graffiti, the right side freshly cleaned</title>
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8f5"/><stop offset="1" stop-color="#d8f0ff"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#3e7bb8"/></linearGradient>
+          <linearGradient id="walk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e4da"/><stop offset="1" stop-color="#d4cdbf"/></linearGradient>
+          <linearGradient id="lot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5262"/><stop offset="1" stop-color="#323845"/></linearGradient>
+          <clipPath id="cut"><rect id="cutR" x="0" y="0" width="400" height="520"/></clipPath>
+        </defs>
+        <!-- sky & far -->
+        <rect width="800" height="330" fill="url(#sky)"/>
+        <circle cx="660" cy="80" r="44" fill="#fff3c4"/><circle cx="660" cy="80" r="32" fill="#ffd45e"/>
+        <path d="M0 230 C120 170 210 200 300 182 C420 160 520 205 620 176 C700 156 760 180 800 170 V330 H0Z" fill="#a9cde6"/>
+        <path d="M0 262 C150 230 260 250 380 236 C520 220 640 248 800 232 V330 H0Z" fill="#8fbcd8"/>
+        <!-- building -->
+        <rect x="60" y="138" width="680" height="200" fill="#f3ede2"/>
+        <rect x="60" y="138" width="680" height="36" fill="#e2d8c6"/>
+        <rect x="60" y="170" width="680" height="6" fill="#cbbfa8"/>
+        <rect x="300" y="112" width="200" height="40" rx="4" fill="#e2d8c6"/>
+        <text x="400" y="139" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="20" fill="#1546d1" letter-spacing="3">THE PLAZA</text>
+        <g id="units"></g>
+        <rect x="60" y="334" width="680" height="6" fill="#b9ad97"/>
+        <!-- sidewalk & lot -->
+        <path d="M20 340 H780 L800 392 H0Z" fill="url(#walk)"/>
+        <path d="M0 392 H800 V520 H0Z" fill="url(#lot)"/>
+        <g stroke="#f4f4f4" stroke-width="5" stroke-linecap="round" opacity=".95">
+          <path d="M70 410 L40 520"/><path d="M190 410 L170 520"/><path d="M310 410 L300 520"/><path d="M430 410 L430 520"/><path d="M550 410 L560 520"/><path d="M670 410 L690 520"/>
+        </g>
+        <path d="M0 392 H800" stroke="#ffc53d" stroke-width="5"/>
+        <!-- planter + palms -->
+        <rect x="372" y="356" width="56" height="22" rx="4" fill="#9a8a70"/><rect x="372" y="356" width="56" height="5" fill="#b9a988"/>
+        <ellipse cx="400" cy="356" rx="30" ry="12" fill="#3f9a55"/><ellipse cx="392" cy="350" rx="16" ry="9" fill="#5cbf6f"/>
+        <g id="palms"></g>
+        <!-- clean sparkle -->
+        <g fill="#fff" opacity=".95"><path d="M610 250 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M700 300 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M530 366 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>
+
+        <!-- dirt layer, clipped to the left -->
+        <g clip-path="url(#cut)">
+          <rect width="800" height="330" fill="#cdbf9a" opacity=".55"/>
+          <rect x="60" y="138" width="680" height="200" fill="#7a6440" opacity=".32"/>
+          <g fill="#5a4a30" opacity=".35"><ellipse cx="140" cy="290" rx="40" ry="22"/><ellipse cx="320" cy="270" rx="30" ry="30"/><ellipse cx="520" cy="300" rx="44" ry="18"/><ellipse cx="660" cy="262" rx="34" ry="26"/></g>
+          <rect x="60" y="182" width="680" height="30" fill="#8d8676" opacity=".55"/>
+          <path d="M80 160 c10 -14 20 10 30 -4 s14 -8 22 6 c6 8 14 -14 24 -2 M88 166 q30 10 70 -4" stroke="#c0267e" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M600 150 c8 12 16 -10 26 2 s12 10 22 -4 M604 162 h50" stroke="#1d1d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g fill="#4b3f2c" opacity=".5"><ellipse cx="120" cy="366" rx="46" ry="9"/><ellipse cx="280" cy="374" rx="30" ry="7"/><ellipse cx="520" cy="360" rx="40" ry="8"/><ellipse cx="690" cy="372" rx="36" ry="7"/></g>
+          <g fill="#2a2a2a"><circle cx="160" cy="352" r="3"/><circle cx="176" cy="370" r="2.5"/><circle cx="230" cy="360" r="3"/><circle cx="350" cy="380" r="2.5"/><circle cx="470" cy="352" r="3"/><circle cx="590" cy="378" r="2.5"/><circle cx="640" cy="350" r="3"/></g>
+          <rect x="0" y="392" width="800" height="128" fill="#3c4250" opacity=".7"/>
+          <g fill="#181b22" opacity=".7"><ellipse cx="120" cy="460" rx="36" ry="12"/><ellipse cx="370" cy="480" rx="44" ry="14"/><ellipse cx="620" cy="450" rx="30" ry="10"/></g>
+          <g><path d="M210 384 l14 -6 6 10 -14 5z" fill="#f2f2f2"/><path d="M450 378 l18 0 -4 12 -12 0z" fill="#e94b3c"/><circle cx="300" cy="360" r="7" fill="#d9d1c3"/><path d="M560 380 q12 -14 24 0 q-12 8 -24 0z" fill="#6d7a3c"/><path d="M740 384 l10 -8 8 8 -6 8z" fill="#f2f2f2"/></g>
+          <g stroke="#6f8a3a" stroke-width="2.5" stroke-linecap="round"><path d="M40 392 l-4 -14 M44 392 l2 -12 M48 392 l6 -10"/><path d="M330 392 l-3 -12 M334 392 l3 -12"/><path d="M760 392 l-4 -14 M764 392 l3 -10"/></g>
+        </g>
+        <g class="knob" id="knob" transform="translate(400 0)">
+          <rect x="-2" y="0" width="4" height="520" fill="#fff"/>
+          <circle cx="0" cy="260" r="24" fill="#fff" stroke="#1546d1" stroke-width="3"/>
+          <path d="M-8 252 l-8 8 8 8 M8 252 l8 8 -8 8" stroke="#1546d1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <span class="tag b">Before</span><span class="tag a">After Malco</span>
+      <span class="hint" id="hint">Drag to pressure-wash the plaza</span>
+      <input type="range" id="wash" min="0" max="100" value="50" aria-label="Before and after slider">
+    </figure>
+  </div>
+</header>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>Every trade your center needs, on one contract</h2>
+      <p class="lede" style="margin:0">Property managers stop juggling seven vendors. One Malco account manager, one invoice, one record of every visit.</p></div>
+      <a class="btn ghost" href="#estimate" style="color:var(--blue)">Price my property</a>
+    </div>
+    <div class="grid" id="svcs"></div>
+  </div>
+</section>
+
+<section class="heritage band">
+  <div class="wrap">
+    <div><div class="big">40+</div><p>years keeping Southern California properties clean, from a single Anaheim crew in 1984.</p></div>
+    <div><h3 style="font-size:24px">We helped invent the retail day porter.</h3><p>Malco was one of the first maintenance companies to put day porters in retail shopping centers, keeping walkways, restrooms and storefronts guest-ready while tenants are open.</p></div>
+    <div><h3 style="font-size:24px">Cleaner without the runoff.</h3><p>Our pressure-washing rigs reclaim and recycle wash water, and we work with eco-friendly equipment makers to keep storm drains clean.</p></div>
+  </div>
+</section>
+
+<section class="band" id="portal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>Know your property is handled, without driving by</h2>
+      <p class="lede" style="margin:0">Malco Live gives owners and managers photo-proof of every visit, AI-flagged issues and a weekly report written for you. Pick a property to explore.</p></div>
+    </div>
+    <div class="portal">
+      <div class="side" id="sites"><div class="lbl">Your properties</div></div>
+      <div class="main">
+        <div class="kpis">
+          <div class="kpi"><small>Site condition score</small><b id="kScore">96</b><div class="bar"><i id="kScoreB"></i></div></div>
+          <div class="kpi"><small>Today's porter route</small><b id="kRoute">72%</b><div class="bar"><i id="kRouteB"></i></div></div>
+          <div class="kpi"><small>Open work orders</small><b id="kOpen">2</b><div class="bar"><i id="kOpenB" style="background:var(--coral)"></i></div></div>
+        </div>
+        <div class="tix" id="tix"></div>
+        <div class="ai">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>AI owner report</h3>
+          <p id="aiTxt" aria-live="polite">Press the button to draft this week's report from crew photos and work orders.</p>
+          <button class="btn" id="aiBtn" type="button">Draft weekly report</button>
+        </div>
+        <p class="note" style="margin:0">Sample properties and data, for illustration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="estimate" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>A ballpark in 30 seconds, not 3 site visits</h2>
+    <p class="lede" style="margin:0">Tell us about your property. Our estimator, trained on decades of Malco bids, returns a monthly range; a manager confirms it on a free site walk.</p></div></div>
+    <div class="est">
+      <div class="panel">
+        <div class="field"><label class="f" for="eType">Property type</label>
+          <select id="eType"><option value="1">Neighborhood strip center</option><option value="1.25">Regional shopping center</option><option value="0.9">Office or business park</option><option value="1.05">Mixed-use or HOA community</option></select></div>
+        <div class="field"><label class="f" for="eSize">Common area: <span id="eSizeV">80,000</span> sq ft</label>
+          <input type="range" id="eSize" min="10" max="400" step="5" value="80"></div>
+        <div class="field"><label class="f" for="eFreq">Pressure-washing frequency</label>
+          <select id="eFreq"><option value="0.5">Quarterly</option><option value="1" selected>Monthly</option><option value="2">Twice a month</option><option value="4">Weekly</option></select></div>
+        <div class="field" style="margin:0"><span class="f" style="display:block;font-weight:600;font-size:14px;margin-bottom:8px">Services</span>
+          <div class="checks" id="eSvc"></div></div>
+      </div>
+      <div class="panel result" aria-live="polite">
+        <div style="font-size:15px;color:#c9d6ff">Estimated monthly range</div>
+        <div class="big" id="eOut">$0</div>
+        <div class="rows" id="eRows"></div>
+        <a class="btn pri" href="#contact" style="align-self:flex-start">Lock in a site walk</a>
+        <p class="note" style="margin-top:18px">Illustrative numbers for this concept. The live tool would be calibrated on Malco's own pricing history.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process" style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>From first photo to spotless, with proof</h2></div></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap green">
+    <div class="drop">
+      <svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wash water flowing into a reclaim unit and back to the wash wand">
+        <rect width="400" height="300" fill="#1546d1"/>
+        <path d="M0 220 C80 200 140 240 220 220 S340 200 400 215 V300 H0Z" fill="#0f35a6"/>
+        <rect x="230" y="120" width="120" height="100" rx="14" fill="#f5f6f2"/><rect x="230" y="120" width="120" height="22" rx="10" fill="#dfe3ea"/>
+        <circle cx="290" cy="180" r="26" fill="#8fd3ff"/><path d="M290 160 a20 20 0 1 1 -19 26" stroke="#1546d1" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M265 180 l6 8 8 -7" stroke="#1546d1" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M230 200 C170 200 160 120 100 120" stroke="#ffc53d" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <rect x="58" y="110" width="50" height="14" rx="7" fill="#f5f6f2" transform="rotate(-20 83 117)"/>
+        <g fill="#8fd3ff"><path d="M60 140 q-6 14 0 20 q6 -6 0 -20z"/><path d="M44 150 q-6 14 0 20 q6 -6 0 -20z"/><path d="M76 156 q-6 14 0 20 q6 -6 0 -20z"/></g>
+        <ellipse cx="290" cy="232" rx="70" ry="8" fill="#08236e" opacity=".5"/>
+      </svg>
+    </div>
+    <div>
+      <h2>Clean centers, clean storm drains</h2>
+      <p class="lede">California holds property owners responsible for what runs off their lots. Malco's wash rigs capture, filter and reuse the water, so your center stays clean and compliant.</p>
+      <ul class="ok"><li>Wash water reclaimed and recycled on site</li><li>Eco-friendly equipment partners</li><li>Visit logs you can hand to an inspector</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Book a free site walk</h2>
+      <p class="lede">A Malco manager walks your property, photographs every issue and sends a scoped proposal with photos, usually within a few days.</p>
+      <div class="reach">
+        <div><b>(714) 555-0184</b>Phone (sample number)</div>
+        <div><b>Anaheim, California</b>Serving Southern California properties</div>
+      </div>
+    </div>
+    <form class="panel" id="cForm" novalidate>
+      <div class="two">
+        <div class="field"><label class="f" for="cName">Your name</label><input type="text" id="cName" autocomplete="name"></div>
+        <div class="field"><label class="f" for="cMail">Work email</label><input type="email" id="cMail" autocomplete="email"></div>
+      </div>
+      <div class="field"><label class="f" for="cProp">Property name or address</label><input type="text" id="cProp"></div>
+      <div class="field"><label class="f" for="cMsg">What needs attention?</label><textarea id="cMsg" rows="3" placeholder="e.g. Sidewalk staining by the food court, porter coverage on weekends"></textarea></div>
+      <button class="btn pri" type="submit">Request a site walk</button>
+      <div class="ok-msg" id="cOk" role="status">Thanks. This is a design preview, so nothing was sent.</div>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span class="logo">MALCO</span>
+    <span>Commercial property services · Anaheim, CA · Since 1984</span>
+    <span>Concept preview</span>
+  </div>
+</footer>
+
+<button class="fab" id="fab" type="button" aria-expanded="false" aria-controls="chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask Malco</button>
+<section class="chat" id="chat" hidden aria-label="Malco assistant">
+  <header><div><b>Malco assistant</b><small>Answers instantly · hands off to a manager</small></div><button type="button" id="chatX" aria-label="Close chat">×</button></header>
+  <div class="log" id="log"></div>
+  <div class="sugg" id="sugg"></div>
+  <form id="chatF"><input type="text" id="chatIn" placeholder="Ask about services or report an issue" autocomplete="off" aria-label="Message"><button type="submit">Send</button></form>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* scene: storefronts + palms */
+const units=[['CAFÉ','#ff5a36'],['MARKET','#1f9d8a'],['NAILS','#ffc53d'],['DENTAL','#1546d1']];
+$('#units').innerHTML=units.map(([n,c],i)=>{const x=72+i*168;return `
+  <rect x="${x}" y="186" width="152" height="24" rx="3" fill="${c}"/>
+  <text x="${x+76}" y="203" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="13" fill="#fff" letter-spacing="2">${n}</text>
+  <path d="M${x-4} 214 H${x+156} L${x+148} 232 H${x+4}Z" fill="${c}"/>
+  <path d="M${x-4} 214 H${x+156} L${x+154} 219 H${x-2}Z" fill="#fff" opacity=".35"/>
+  <rect x="${x+8}" y="236" width="136" height="98" fill="url(#glass)"/>
+  <rect x="${x+76}" y="236" width="4" height="98" fill="#e2d8c6"/>
+  <path d="M${x+14} 244 l28 0 -24 40 -4 0z" fill="#fff" opacity=".35"/>
+  <rect x="${x+84}" y="270" width="20" height="64" fill="#2e5d8f" opacity=".5"/>`}).join('');
+const palm=(x,s,f)=>`<g transform="translate(${x} 0) scale(${f*s} ${s})">
+  <path d="M0 395 C4 330 -6 260 6 180" stroke="#8a6b48" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M0 395 C4 330 -6 260 6 180" stroke="#a9875e" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(-3 0)"/>
+  <g fill="#2f8a4a"><path d="M6 180 C40 160 80 170 98 196 C70 178 40 178 6 186Z"/><path d="M6 180 C-26 160 -66 168 -86 196 C-56 178 -26 178 6 186Z"/><path d="M6 180 C30 140 66 132 86 140 C56 146 30 160 6 184Z"/><path d="M6 180 C-16 140 -52 130 -74 136 C-44 146 -18 160 6 184Z"/><path d="M6 178 C10 148 4 120 -6 104 C14 120 20 150 8 182Z"/></g>
+  <g fill="#4fb36a"><path d="M6 180 C40 160 80 170 98 196 C70 172 40 170 6 182Z"/><path d="M6 180 C30 140 66 132 86 140 C56 140 30 154 6 182Z"/></g></g>`;
+$('#palms').innerHTML=palm(24,1,1)+palm(780,1.05,-1)+palm(200,.62,1).replace('translate(200 0)','translate(200 140)');
+
+/* before / after */
+const wash=$('#wash'),cut=$('#cutR'),knob=$('#knob'),hint=$('#hint');
+const setWash=v=>{const x=v*8;cut.setAttribute('width',x);knob.setAttribute('transform',`translate(${x} 0)`)};
+let touched=false;
+wash.addEventListener('input',()=>{touched=true;hint.style.opacity=0;setWash(+wash.value)});
+setWash(50);
+if(!reduce){let t0=null;const run=t=>{if(touched)return;t0??=t;const k=Math.min((t-t0)/1800,1);const e=1-(1-k)**3;const v=88-38*e;wash.value=v;setWash(v);if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
+
+/* services */
+const ic={
+porter:'<path d="M15 3l-4 8"/><path d="M6 11h9l2 10H4z"/><path d="M8 15v6M12 15v6"/>',
+wash:'<path d="M3 14h7l3-3h3"/><path d="M16 9v4"/><path d="M19 7c1 2 1 4 0 6M21 5c2 3 2 7 0 10"/><path d="M5 14v6h4"/>',
+leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8"/>',
+paint:'<rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>',
+build:'<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/>',
+pipe:'<path d="M4 8h8a4 4 0 014 4v8"/><path d="M4 4v8M12 20h8"/><path d="M19 4l1 2-1 1-1-1z"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'};
+const svcs=[
+['porter','Day porter','Uniformed porters on site while you are open: litter, restrooms, spills, carts and the small things shoppers notice first.','Daily, 7 days a week',1],
+['wash','Pressure washing','Sidewalks, storefronts, dumpster pads and drive-thrus, with wash water reclaimed and recycled.','Weekly to quarterly'],
+['leaf','Landscaping','Planters, trees and irrigation kept tidy and water-smart.','Weekly routes'],
+['paint','Painting and graffiti','Curb paint, stall striping, graffiti removal and facade refreshes.','On call and scheduled'],
+['build','Construction','Repairs, tenant improvements and accessibility upgrades.','By project'],
+['pipe','Plumbing','Restrooms, drains, fixtures and the leak nobody reported.','On call'],
+['bolt','Electrical','Parking lot lighting, signage and fixtures kept bright and safe.','On call']];
+$('#svcs').innerHTML=svcs.map(([k,t,d,c,f])=>`<article class="svc${f?' feat':''}"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg></div><h3>${t}</h3><p>${d}</p><div class="cad">${c}</div>${f?'<div class="big">Where<br>we began</div>':''}</article>`).join('');
+
+/* portal */
+const thumb=(c)=>`<svg viewBox="0 0 56 42" width="56" height="42" aria-hidden="true"><rect width="56" height="42" fill="#d8f0ff"/><rect y="20" width="56" height="22" fill="#d4cdbf"/><rect x="6" y="8" width="44" height="14" fill="${c}"/><rect x="10" y="12" width="12" height="10" fill="#3e7bb8"/><rect x="32" y="12" width="12" height="10" fill="#3e7bb8"/></svg>`;
+const sites=[
+{n:'Katella Commons',s:96,r:72,t:[['Graffiti, rear wall Bldg C','AI flagged from 6:10am porter photo','new','#ff5a36'],['Sidewalk gum removal, food court','Before and after photos attached','done','#1f9d8a'],['Parking light out, row F','Electrician booked Thu 7:30am','sch','#ffc53d']],
+ ai:'Katella Commons scored 96 this week, up 3. Porters completed 34 of 35 rounds. One new graffiti tag at Bldg C was spotted by AI in a porter photo and is scheduled for removal tomorrow at 7:40am. Food court gum removal is done, photos attached. Recommend moving monthly pressure washing to twice a month before the holiday season.'},
+{n:'Harbor Point Center',s:88,r:54,t:[['Overflowing trash enclosure','Hauler pickup missed, AI notified manager','new','#1546d1'],['Irrigation leak, planter 4','Fixed, 2 photos','done','#1f9d8a']],
+ ai:'Harbor Point Center scored 88, down 4, mainly from the missed trash pickup on Tuesday. The irrigation leak at planter 4 is repaired. Suggest adding a Saturday porter shift: weekend litter reports are 2x weekdays.'},
+{n:'Lincoln Square',s:92,r:100,t:[['Restroom fixture repair','Completed in 1 visit','done','#ffc53d'],['Curb repaint, fire lane','Scheduled Mon 6:00am','sch','#ff5a36']],
+ ai:'Lincoln Square scored 92 with every porter round completed. The restroom fixture is repaired and fire-lane curb paint is booked for Monday at 6am, before tenants open. No open safety issues.'}];
+const lab={new:'New',sch:'Scheduled',done:'Done'};
+let cur=0,typer=null;
+const drawSite=i=>{cur=i;const s=sites[i];
+  document.querySelectorAll('.site').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  $('#kScore').textContent=s.s;$('#kScoreB').style.width=s.s+'%';
+  $('#kRoute').textContent=s.r+'%';$('#kRouteB').style.width=s.r+'%';
+  const open=s.t.filter(t=>t[2]!=='done').length;$('#kOpen').textContent=open;$('#kOpenB').style.width=open*30+'%';
+  $('#tix').innerHTML=s.t.map(([t,w,st,c])=>`<div class="tk"><div class="th">${thumb(c)}</div><div><div style="font-weight:600;font-size:15px">${t}</div><div class="w">${w}</div></div><span class="chip ${st}">${lab[st]}</span></div>`).join('');
+  clearInterval(typer);$('#aiTxt').textContent='Press the button to draft this week\'s report from crew photos and work orders.'};
+$('#sites').insertAdjacentHTML('beforeend',sites.map((s,i)=>`<button class="site" type="button" data-i="${i}">${s.n}<span>${s.s}</span></button>`).join(''));
+$('#sites').addEventListener('click',e=>{const b=e.target.closest('.site');if(b)drawSite(+b.dataset.i)});
+drawSite(0);
+$('#aiBtn').addEventListener('click',()=>{const txt=sites[cur].ai,el=$('#aiTxt');clearInterval(typer);
+  if(reduce){el.textContent=txt;return}let n=0;el.textContent='';typer=setInterval(()=>{n+=3;el.textContent=txt.slice(0,n);if(n>=txt.length)clearInterval(typer)},16)});
+
+/* estimator */
+const eS=[['porter','Day porter',38,1],['wash','Pressure washing',14,1],['land','Landscaping',22,1],['paint','Paint and graffiti',9,0],['elec','Lighting and electrical',6,0]];
+$('#eSvc').innerHTML=eS.map(([k,n,,on])=>`<label><input type="checkbox" id="s_${k}" value="${k}"${on?' checked':''}>${n}</label>`).join('');
+const fmt=n=>'$'+(Math.round(n/50)*50).toLocaleString('en-US');
+const calc=()=>{const size=+$('#eSize').value,m=+$('#eType').value,f=+$('#eFreq').value;
+  $('#eSizeV').textContent=(size*1000).toLocaleString('en-US');
+  const parts=eS.filter(([k])=>$('#s_'+k).checked).map(([k,n,r])=>[n,r*size*m*(k==='wash'?f:1)]);
+  const tot=parts.reduce((a,p)=>a+p[1],0),max=Math.max(1,...parts.map(p=>p[1]));
+  $('#eOut').textContent=tot?`${fmt(tot*.9)} – ${fmt(tot*1.15)}`:'Pick a service';
+  $('#eRows').innerHTML=parts.map(([n,v])=>`<div class="row"><span>${n.split(' ')[0]==='Pressure'?'Pressure wash':n.split(' and')[0]}</span><span class="t"><i style="width:${v/max*100}%"></i></span><b>${fmt(v)}</b></div>`).join('')};
+['#eType','#eSize','#eFreq'].forEach(s=>$(s).addEventListener('input',calc));
+$('#eSvc').addEventListener('change',calc);calc();
+
+/* process */
+const steps=[
+['Snap','AI-assisted','Send photos or a walkthrough video. Our AI spots stains, graffiti, dead plants and lighting issues and drafts a scope.',1],
+['Walk','','A Malco manager confirms the scope on site and sets a schedule around your tenants\' hours.'],
+['Service','','Porters and trade crews work on routes, before opening or after close, checked in by GPS.'],
+['Prove','AI-assisted','Timestamped before and after photos land in Malco Live, summarized into a weekly owner report.',1]];
+$('#steps').innerHTML=steps.map(([t,p,d,a])=>`<div class="step${a?' smart':''}"><span class="dot"></span>${p?`<span class="pill">${p}</span>`:''}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* contact */
+$('#cForm').addEventListener('submit',e=>{e.preventDefault();$('#cOk').style.display='block'});
+
+/* chat */
+const chat=$('#chat'),fab=$('#fab'),log=$('#log');
+const say=(t,who)=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+const kb=[
+[/porter/i,'Yes. Day porters are where Malco started. A porter stays on your property during business hours handling litter, restrooms, spills and carts, and logs each round with photos in your portal.'],
+[/wash|pressure|clean/i,'Most retail centers do well with monthly washing, and twice a month for food courts and high-traffic entries. We reclaim and recycle the wash water, so nothing runs into storm drains.'],
+[/graffiti|report|broken|leak|light/i,'Got it. In the live version you can attach a photo right here: the AI reads the location and issue type, opens a work order and routes it to the next available crew. You get a photo when it is fixed.'],
+[/price|quote|cost|estimate|how much/i,'The instant estimator on this page gives a monthly range in about 30 seconds. Want me to take you there?'],
+[/where|area|location|serve/i,'Malco is based in Anaheim and serves commercial properties across Southern California.'],
+[/hi|hello|hey/i,'Hi! I can explain services, give a rough price or log an issue at your property.']];
+const answer=q=>{const typing=say('','bot');typing.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  setTimeout(()=>{const hit=kb.find(([r])=>r.test(q));typing.textContent=hit?hit[1]:'Good question. I\'ll pass it to a Malco account manager, who usually replies the same business day. Can I take your email?';
+    if(/price|quote|cost|estimate|how much/i.test(q))setTimeout(()=>location.hash='#estimate',900);log.scrollTop=log.scrollHeight},reduce?0:900)};
+const ask=q=>{if(!q.trim())return;say(q,'me');answer(q)};
+const sugg=['Do you offer day porter service?','How often should we pressure wash?','Report graffiti at my center','What would it cost?'];
+$('#sugg').innerHTML=sugg.map(s=>`<button type="button">${s}</button>`).join('');
+$('#sugg').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)});
+say('Hi, I\'m the Malco assistant. Ask about services, get a ballpark price or report an issue at your property.','bot');
+const toggle=o=>{chat.hidden=!o;fab.setAttribute('aria-expanded',o);if(o)$('#chatIn').focus()};
+fab.addEventListener('click',()=>toggle(chat.hidden));
+$('#chatX').addEventListener('click',()=>{toggle(false);fab.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!chat.hidden){toggle(false);fab.focus()}});
+$('#chatF').addEventListener('submit',e=>{e.preventDefault();const i=$('#chatIn');ask(i.value);i.value=''});
+}
+</script>
+</body>
+</html>
